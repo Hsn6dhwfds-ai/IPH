@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#5B5A2B">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="IPH"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,28 +14,29 @@
 --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121411;--card:#1C1F1B;--ink:#E9ECE6;--mut:#A0A79C;--line:#3A3F35;--acc:#C8C27A;--acc-ink:#17180E;--ok:#7DD29B;--err:#FF9A8F;--bar:#1C1F1BF0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#121411;--card:#1C1F1B;--ink:#E9ECE6;--mut:#A0A79C;--line:#3A3F35;--acc:#C8C27A;--acc-ink:#17180E;--ok:#7DD29B;--err:#FF9A8F;--bar:#1C1F1BF0;color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.4 var(--sans);padding-block:0 112px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;touch-action:pan-y;overflow-x:hidden;max-width:100%}
+body{overflow-x:hidden;max-width:100%;touch-action:pan-y;background:var(--bg);color:var(--ink);font:400 14px/1.35 var(--sans);padding-block:0 112px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:640px;margin:0 auto}
 header{padding-block:16px 10px}
-h1{font:600 21px/1.15 var(--sans);margin:0;letter-spacing:-.01em}
+h1{font:600 19px/1.15 var(--sans);margin:0;letter-spacing:-.01em}
 .tag{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:4px;display:block}
 header p{margin:4px 0 0;color:var(--mut);font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
-summary{list-style:none;cursor:pointer;padding:11px 14px;min-height:46px;display:flex;align-items:center}
+summary{list-style:none;cursor:pointer;padding:9px 12px;min-height:42px;display:flex;align-items:center}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";margin-left:auto;padding-left:12px;font:500 18px var(--mono);color:var(--mut)}
 details[open]>summary::after{content:"–"}
-.st{font-weight:600;font-size:15px;line-height:1.25}
+.st{font-weight:600;font-size:14px;line-height:1.25}
 details[open]>summary{border-bottom:1px solid var(--line)}
 summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
-.body{padding:10px 14px 14px;display:flex;flex-wrap:wrap;gap:9px 10px}
+.body{padding:8px 12px 12px;display:flex;flex-wrap:wrap;gap:8px 8px}
 .body h3{flex:1 1 100%;margin:8px 0 0;font:600 11.5px/1.3 var(--sans);letter-spacing:.01em;color:var(--acc);border-top:1px solid var(--line);padding-top:10px}
 .body h3:first-child{border-top:0;margin-top:0;padding-top:0}
 .fld{flex:1 1 100%;display:flex;flex-direction:column;gap:3px;min-width:0}
 .fld.half{flex:1 1 calc(50% - 5px)}
-.lab{font-size:12.5px;font-weight:500;color:var(--mut);line-height:1.3}
-input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;min-height:40px;font:400 15px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 10px;appearance:none;-webkit-appearance:none}
+.lab{font-size:12px;font-weight:500;color:var(--mut);line-height:1.3}
+input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;min-height:38px;font:400 16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:5px 9px;max-width:100%;appearance:none;-webkit-appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
 textarea{resize:vertical;line-height:1.45}
 .cap{text-transform:uppercase}
@@ -59,7 +60,7 @@ button.btn{font-family:var(--sans)}
 .reftop{display:flex;justify-content:space-between;align-items:baseline}
 .refcount{font:600 12px var(--mono);color:var(--mut)}.refbox[data-ok="1"] .refcount{color:var(--ok)}
 .refgrid{display:grid;grid-template-columns:repeat(21,1fr);column-gap:3px}
-.refgrid input{min-width:0;min-height:34px!important;padding:0!important;text-align:center;font:500 14px var(--mono)!important;border-radius:5px!important;letter-spacing:0}
+.refgrid input{min-width:0;min-height:34px!important;padding:0 2px!important;text-align:center;font:500 16px var(--mono)!important;border-radius:5px!important;letter-spacing:0}
 .refnames span{text-align:center;font:600 10px var(--mono);color:var(--mut);letter-spacing:.02em}
 /* croquis, firma */
 .mapbox,.sigbox,.narrbox{flex:1 1 100%;display:flex;flex-direction:column;gap:7px}
@@ -96,6 +97,71 @@ button.btn{font-family:var(--sans)}
 .pgn{position:absolute;right:6px;top:4px;font:600 11px var(--mono);color:#555;background:#fffd;padding:1px 5px;border-radius:4px;pointer-events:none}
 .pvbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--bar);border-top:1px solid var(--line)}
 .pvbar .btn{min-height:46px;font-size:15px;font-weight:600}.pvbar #pvst{grid-column:1/-1}
+
+/* aspecto IPH */
+.iband{flex:1 1 100%;background:#E6E1C8;color:#2B2A12;font:600 11.5px/1.3 var(--sans);padding:5px 8px;border-radius:4px;margin-top:6px;letter-spacing:.01em}
+.iapt{flex:1 1 100%;font:600 12px var(--sans);color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iband{background:#3A3921;color:#EDEAC8}}
+.igrid{flex:1 1 100%;display:grid;gap:8px 8px;grid-template-columns:1fr}
+.igrid.two{grid-template-columns:1fr 1fr}.igrid.three{grid-template-columns:1fr 1fr 1fr}
+.igrid.anx{grid-template-columns:1fr 1fr}.igrid .fld{min-width:0}
+.cntrow{display:flex;flex-direction:column;gap:3px}.cntrow .cnt{width:72px;text-align:center;font:500 16px var(--mono);letter-spacing:.12em}
+.ynrow{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ynrow .lab{flex:1}
+.choice{display:flex;gap:10px}.choice.col{flex:1 1 100%;flex-direction:column;gap:4px}
+.copt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;min-width:0}
+.choice.col .copt{border-bottom:1px dotted var(--line);padding:2px 0}
+.tipos{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.xb{width:32px;height:32px;flex:none;border:1.5px solid var(--ink);border-radius:3px;background:var(--card);color:var(--ink);font:500 18px var(--mono);padding:0;display:grid;place-items:center;cursor:pointer}
+.xb.zero{background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--ink) 50%,transparent calc(50% + 1px))}
+.xpop{position:absolute;right:0;top:100%;z-index:10;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;box-shadow:0 4px 14px #0003}
+.xpop button{min-width:52px;min-height:42px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;font:600 16px var(--mono)}
+.xpop button.z{background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--ink) 50%,transparent calc(50% + 1px))}
+.fiscal{flex:1 1 100%;display:flex;flex-direction:column;gap:9px}.fisin{display:flex;flex-direction:column;gap:9px}.fisin[hidden]{display:none}
+.fld.chk,.fld.half{min-width:0}
+
+.anxcol{display:flex;flex-direction:column;gap:9px;min-width:0}.igrid.top{align-items:start;gap:10px}
+.anxrow{display:flex;flex-direction:column;gap:3px}.anxn{font-size:12px;font-weight:500;color:var(--mut);line-height:1.25;min-height:2.5em;display:flex;align-items:flex-end}
+.anxin{display:flex;align-items:center;gap:6px;position:relative}
+.anxin.slash .digs::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--ink) 50%,transparent calc(50% + 1px));pointer-events:none}
+.digs{display:flex;gap:2px;position:relative}
+.dig{width:28px!important;min-width:0!important;min-height:34px!important;padding:0!important;text-align:center;font:500 16px var(--mono)!important;border:1.5px solid var(--ink)!important;border-radius:3px!important}
+.dig:disabled{opacity:.45}
+.xb.on,.xpop button.on{background:var(--acc);color:var(--acc-ink)}
+.xb.txt{font-size:12px}
+.xpop button{min-width:56px}
+.dtrow{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.dtseg input{min-height:38px!important;padding:0!important;text-align:center;font:500 16px var(--mono)!important;border:1.5px solid var(--ink)!important;border-radius:3px!important}
+.dtn{font:600 10px var(--mono);color:var(--mut)}
+.coordrow{display:flex;align-items:flex-end;gap:5px}.coordrow .dot{font:700 20px var(--mono);line-height:1.3}
+.coordrow .dig{width:25px!important}
+.cond,.condf{flex:1 1 100%;display:flex;flex-direction:column;gap:9px}.cond[hidden],.fisin[hidden],input[hidden]{display:none!important}
+
+
+.dtpair .dtrow{gap:4px;flex-wrap:nowrap}.dtpair .dtseg input{min-height:34px!important;font-size:15px!important}.dtpair .mini{min-height:34px;padding:0 7px;font-size:12px}
+
+.dgrp{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}.dcells{display:flex;gap:2px;width:100%;justify-content:center}
+.digs:has(.dgrp[style]){gap:7px;width:100%}
+.dtw .dig{flex:1 1 0;width:auto!important;max-width:none;min-height:34px!important;font-size:15px!important}
+.tcol{display:flex;flex-direction:column;gap:8px;min-width:0}.tcap{font:600 12.5px var(--sans)}
+.sigmodal{position:fixed;inset:0;z-index:40;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.sigmbox{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:80vh;overflow:auto;border-radius:14px 14px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.sigmtop{display:flex;justify-content:space-between;align-items:center}
+.siglist{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sigitem{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:8px;padding:6px}.sigitem.cur{border-color:var(--acc);border-width:2px}
+.sigpick{background:#fff;border:0;border-radius:6px;min-height:64px;display:grid;place-items:center;padding:4px}.sigpick img{max-width:100%;max-height:70px}
+.dtw.tm .dig{max-width:30px}.dtw.tm .dgrp{flex:0 0 auto!important}.dtw.tm .digs{justify-content:flex-start;gap:10px}
+
+.refhoy{margin-bottom:-1px}.refhoy .mini{min-height:28px;font-size:12px;padding:0 6px}
+.refgrid input[type=date],.refgrid input[type=time]{font-size:14px!important;padding:0 1px!important;min-width:0;-webkit-appearance:none}
+.refgrid input[type=date]::-webkit-date-and-time-value,.refgrid input[type=time]::-webkit-date-and-time-value{text-align:center;min-height:1.2em}
+.dtrow1{display:flex;gap:6px;align-items:center}.dtrow1 input{flex:1 1 0;min-width:0}.dtrow1 .mini{flex:none;min-height:38px;padding:0 9px}
+input[type=date],input[type=time]{text-align:left;-webkit-appearance:none;appearance:none}
+.dtw input[type=date],.dtw input[type=time]{font-size:15px;padding:5px 6px}
+.riesgo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;justify-items:center}.rcol{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;position:relative}
+#pv,.pg{touch-action:pan-x pan-y}
+.igrid.fh{grid-template-columns:1.35fr 1fr}.dtrow1 .mini{padding:0 8px;font-size:13px}.dtw input[type=date],.dtw input[type=time]{font-size:14px}
+.refgrid input[type=date]::-webkit-calendar-picker-indicator,.refgrid input[type=time]::-webkit-calendar-picker-indicator{display:none}.refgrid input[type=time]{font-size:13px!important}
+.dlab{display:flex;align-items:center;justify-content:space-between;gap:6px}.dlab .mini{min-height:26px;padding:0 10px;font-size:12px}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
 </style></head><body>
 
@@ -106,7 +172,7 @@ button.btn{font-family:var(--sans)}
 <div class="bar"><div class="in"><button id="go" type="button">Ver IPH</button><div id="status" role="status" aria-live="polite"></div></div></div>
 <div id="pv" role="dialog" aria-modal="true" aria-label="Vista previa del IPH" hidden>
   <div class="pvtop"><button id="pvback" class="btn ghost" type="button">‹ Volver</button><div class="pvt"><b>Vista previa del IPH</b><span id="pvn"></span></div></div>
-  <div class="pvname"><label class="lab" for="pv-titulo">Título del evento (nombre del archivo)</label><input id="pv-titulo" type="text" autocomplete="off" placeholder="Ej. IPH Menor extraviado Palacio"><span class="hint" id="pvfile"></span></div>
+  <div class="pvname"><label class="lab" for="pv-titulo">Nombre del PDF</label><input id="pv-titulo" type="text" autocomplete="off" placeholder="Ej. IPH Menor extraviado Palacio"><span class="hint" id="pvfile"></span></div>
   <div class="pvpages" id="pvpages"></div>
   <div class="pvbar"><button id="pvdl" class="btn pri" type="button">Descargar PDF</button><button id="pvsh" class="btn ghost" type="button">Compartir</button><div id="pvst" role="status" aria-live="polite"></div></div>
 </div>
@@ -236,7 +302,8 @@ function cells(p, x, y, n, cw, ch, s, o = {}) {
 }
 function chk(p, x, y, on, s = 15) {
   p.rect(x, y, s, s, { lw: 0.8 });
-  if (on) p.text('X', x + s / 2, y + s / 2 + cap(9) / 2, { size: 9, font: 'R', align: 'c' });
+  if (on === '0' || on === '/') p.line(x + 1, y + s - 1, x + s - 1, y + 1, { lw: 0.8 });
+  else if (on) p.text('X', x + s / 2, y + s / 2 + cap(9) / 2, { size: 9, font: 'R', align: 'c' });
 }
 function lbl(p, t, x, y, o = {}) { p.text(t, x, y, { size: o.size || 8, font: o.font || 'R', align: o.align }); }
 function spaced(p, s, x, cw, y, size = 6.3) { [...s].forEach((c, i) => p.text(c, x + i * cw + cw / 2, y, { size, align: 'c' })); }
@@ -282,13 +349,13 @@ function page1(p, d, im) {
   const A = [['A', 'Detención(es)', 51, 258, 289, 331], ['B', 'Informe del uso de la fuerza', 51, 258, 289, 356], ['C', 'Inspección de vehículo', 51, 258, 289, 381], ['D', 'Inventario de armas y objetos', 51, 258, 289, 409],
     ['E', 'Entrevistas', 355, 717, 748, 331], ['F', 'Entrega - recepción del lugar de la intervención', 355, 717, 748, 356], ['G', 'Continuación de la narrativa de los hechos y/o entrevista', 355, 717, 748, 381]];
   A.forEach(([k, name, lx, bx, qx, y]) => {
-    const q = pad3(d['anx' + k]); const on = !!q;
+    const q0 = pad3(d['anx' + k]); const mk = d['m' + k] != null && d['m' + k] !== '' ? d['m' + k] : (q0 ? 'X' : ''); const on = mk === 'X'; const q = on ? q0 : '';
     lbl(p, `anexo ${k})`, lx, y, { font: 'B', size: 7.6 }); lbl(p, name, lx + p.sw(`anexo ${k})`, 7.6, 'B') / K + 6, y, { size: 7.6 });
     chk(p, bx, y - 12, on); cells(p, qx, y - 12, 3, 16, 16, q);
-    if (!on) p.line(bx - 4, y + 5, qx + 50, y - 14, { lw: 0.8 });
+    if (mk === '/') p.line(bx - 4, y + 5, qx + 50, y - 14, { lw: 0.8 });
   });
-  lbl(p, 'Otros:', 355, 409, { font: 'B', size: 7.6 }); lbl(p, 'No se entregan Anexos', 355 + p.sw('Otros:', 7.6, 'B') / K + 6, 409, { size: 7.6 }); chk(p, 717, 397, !!d.noanx); cells(p, 748, 397, 3, 16, 16, '');
-  if (!d.noanx) p.line(713, 414, 798, 395, { lw: 0.8 });
+  lbl(p, 'Otros:', 355, 409, { font: 'B', size: 7.6 }); lbl(p, 'No se entregan Anexos', 355 + p.sw('Otros:', 7.6, 'B') / K + 6, 409, { size: 7.6 }); chk(p, 717, 397, d.noanx === 'X'); cells(p, 748, 397, 3, 16, 16, d.noanx === 'X' ? pad3(d.noanxq) : '');
+  if (d.noanx === '/') p.line(713, 414, 798, 395, { lw: 0.8 });
   p.line(33, 419, 812, 419);
   p.text('¿Anexa documentación', 100, 449, { size: 7.6, align: 'c' }); p.text('complementaria?', 100, 461, { size: 7.6, align: 'c' });
   lbl(p, 'Sí', 177, 438, { size: 7.6 }); chk(p, 194, 427, d.doc === 'Sí', 16);
@@ -296,8 +363,8 @@ function page1(p, d, im) {
   p.text('(Señale con una "X" el', 270, 432, { size: 5.8, font: 'I', align: 'c' }); p.text('tipo de documentación)', 270, 441, { size: 5.8, font: 'I', align: 'c' });
   p.poly([[322, 443], [345, 443], [345, 438], [358, 447], [345, 456], [345, 451], [322, 451]], TAN);
   [['Fotografías', 402, 482, 437, 'dfoto'], ['Audio', 594, 717, 437, 'daud'], ['Videos', 402, 482, 462, 'dvid'], ['Certificados médicos', 594, 717, 462, 'dcert']]
-    .forEach(([t, lx, bx, y, k]) => { lbl(p, t, lx, y, { size: 7.6 }); chk(p, bx, y - 11, !!d[k]); });
-  lbl(p, 'Otra', 402, 487, { size: 7.6 }); chk(p, 482, 476, !!d.dotra); lbl(p, '(¿Cuál?)', 507, 487, { size: 6.5, font: 'I' });
+    .forEach(([t, lx, bx, y, k]) => { lbl(p, t, lx, y, { size: 7.6 }); chk(p, bx, y - 11, d[k]); });
+  lbl(p, 'Otra', 402, 487, { size: 7.6 }); chk(p, 482, 476, d.dotra ? 'X' : (d.dotra_m === '/' ? '/' : false)); lbl(p, '(¿Cuál?)', 507, 487, { size: 6.5, font: 'I' });
   p.dotted(560, 796, 489); val(p, up(d.dotra), 678, 486, { size: 8, align: 'c' });
   bar(p, 33, 500, 779, 13, 'Datos de quien realiza la puesta a disposición');
   const R1 = [['Primer apellido:', d.ap1, 530], ['Segundo apellido:', d.ap2, 551], ['Nombre(s):', d.nom, 571], ['Adscripción:', d.ads, 592], ['Cargo/grado:', d.car, 612], ['Firma:', '', 633]];
@@ -390,9 +457,9 @@ function page3(p, d, mapImg) {
     });
   p.text('Llene el Anexo D', 658, 818, { size: 5.5, font: 'I' });
   lbl(p, 'Tipo de riesgo presentado:', 67, 889, { size: 7.8 });
-  lbl(p, 'Sociales', 292, 889, { size: 7.8 }); chk(p, 337, 877, d.riesgo === 'Sociales', 16);
-  lbl(p, 'Naturales', 441, 889, { size: 7.8 }); chk(p, 497, 877, d.riesgo === 'Naturales', 16);
-  lbl(p, 'Ninguno', 640, 889, { size: 7.8 }); chk(p, 700, 877, d.riesgo === 'Ninguno', 16);
+  lbl(p, 'Sociales', 292, 889, { size: 7.8 }); chk(p, 337, 877, d.riesgo === 'Sociales' ? 'X' : (d.rz_Sociales === '/' ? '/' : false), 16);
+  lbl(p, 'Naturales', 441, 889, { size: 7.8 }); chk(p, 497, 877, d.riesgo === 'Naturales' ? 'X' : (d.rz_Naturales === '/' ? '/' : false), 16);
+  lbl(p, 'Ninguno', 640, 889, { size: 7.8 }); chk(p, 700, 877, d.riesgo === 'Ninguno' ? 'X' : (d.rz_Ninguno === '/' ? '/' : false), 16);
   p.text('Especifique:', 67, 914, { size: 6.5, font: 'I' }); p.dotted(144, 797, 916); val(p, up(d.esp), 470, 913, { size: 8.5, align: 'c' });
   foot(p, 3, 4, 946);
 }
@@ -410,6 +477,7 @@ function page4(p, d) {
   const lines = p.wrap((d.narr || '').trim(), wPt, size);
   const per = Math.floor(areaPt / (size * LH)); const lh = size * LH / K;
   lines.slice(0, per).forEach((l, i) => p.text(l, 42, top + (i + 1) * lh - 3, { size, color: INK }));
+  if (lines.length && lines.length < per) p.line(38, bottom, 808, top + lines.length * lh + 2, { lw: 0.8 }); // espacio sobrante tachado con /
   p.text('De ser necesario puede continuar la narración en el Anexo G', 38, 894, { size: 6.4, font: 'I' });
   foot(p, 4);
   let rest = lines.slice(per); while (rest.length && rest[0] === '') rest.shift();
@@ -437,7 +505,7 @@ function pageG(p, d, pages) {
     for (let i = 0; i < G_LINES; i++) p.dotted(49, 797, G_TOP + i * G_PITCH);
     lines.forEach((l, i) => { if (l) p.text(l, 52, G_TOP + (i + 1) * G_PITCH - 4, { size, color: INK }); });
     const used = lines.length + 1;
-    if (used < G_LINES) p.line(49, G_TOP + (used - 1) * G_PITCH + 3, 797, G_TOP + (G_LINES - 1) * G_PITCH, { lw: 0.8 });
+    if (used < G_LINES) p.line(49, G_TOP + (G_LINES - 1) * G_PITCH, 797, G_TOP + (used - 1) * G_PITCH + 3, { lw: 0.8 });
     p.rect(33, 785, 779, 27, { fill: TAN, lw: 0.6 });
     p.text('Datos del primer respondiente que realizó la narración de los hechos y/o entrevista, sólo si es diferente a quien firmó la puesta a', 36, 795, { size: 7.5, font: 'B' });
     p.text('disposición', 36, 807, { size: 7.5, font: 'B' });
@@ -460,7 +528,7 @@ function buildDoc(d, A) {
   const dd = { ...d };
   const tmp = new PDF({ R: A.wR, B: A.wB }); const rest = page4(tmp, dd);
   const gp = rest.length ? gLines(p, rest, +dd.narrSize || VALSZ) : [];
-  if (gp.length) dd.anxG = String(gp.length);
+  if (gp.length) { dd.anxG = String(gp.length); dd.mG = 'X'; }
   page1(p, dd); page2(p, dd); page3(p, dd, mapImg); page4(p, dd);
   if (gp.length) pageG(p, dd, gp);
   return p;
@@ -598,7 +666,7 @@ const INST = ['Guardia Nacional', 'Policía Federal Ministerial', 'Policía Mini
 const COMO = ['Denuncia', 'Llamada de emergencia', 'Flagrancia', 'Descubrimiento', 'Localización', 'Aportación', 'Mandamiento judicial'];
 const SECTIONS = [
   { t: 'Portada', open: true, f: [
-    T('titulo', 'Título del evento (nombre del archivo PDF)', { file: 1, h: 'Ej. IPH Menor extraviado Palacio. Así se llamará el PDF.' }),
+    T('titulo', 'Nombre del PDF', { file: 1, h: 'Ej. IPH Menor extraviado Palacio. Así se llamará el PDF.' }),
     { ref: 1 },
     T('folio', 'Número de folio asignado por el sistema', { num: 1, max: 9 })] },
   { t: 'Sección 1. Puesta a disposición', f: [
@@ -642,7 +710,7 @@ const SECTIONS = [
     T('calle', 'Calle/Tramo carretero', { cap: 1 }), T('next', 'No. exterior', { cap: 1, half: 1 }), T('nint', 'No. interior', { cap: 1, half: 1 }),
     T('cp', 'Código Postal', { num: 1, max: 5, half: 1 }), T('col', 'Colonia/Localidad', { cap: 1, half: 1 }),
     T('mun', 'Municipio/Demarcación territorial', { cap: 1 }), T('ent', 'Entidad federativa', { cap: 1 }), T('refs', 'Referencias', { cap: 1 }),
-    T('lat', 'Latitud', { dec: 1, half: 1, h: 'Ej. 25.673066' }), T('lon', 'Longitud (sin signo)', { dec: 1, half: 1, h: 'Ej. 100.309099' }),
+    T('lat', 'Latitud', { coord: 2 }), T('lon', 'Longitud (sin signo)', { coord: 3 }),
     { g: 'Croquis del lugar' },
     T('lugar', 'Lugar de los hechos', { k: 'area', rows: 2 }), T('lref', 'Referencia', { k: 'area', rows: 2 }),
     { map: 1 },
@@ -651,7 +719,7 @@ const SECTIONS = [
     T('i2', 'Al momento de realizar la inspección del lugar, ¿encontró algún objeto relacionado con los hechos?', { k: 'select', o: YN }),
     T('i3', '¿Preservó el lugar de la intervención?', { k: 'select', o: YN }),
     T('i4', '¿Llevó a cabo la priorización en el lugar de la intervención?', { k: 'select', o: YN }),
-    T('riesgo', 'Tipo de riesgo presentado', { k: 'select', o: ['Sociales', 'Naturales', 'Ninguno'] }), T('esp', 'Especifique', { cap: 1 })] },
+    T('riesgo', 'Tipo de riesgo presentado', { k: 'select', o: ['Sociales', 'Naturales', 'Ninguno'] })] },
   { t: 'Sección 5. Narrativa de los hechos', f: [
     { g: 'Apartado 5.1 Descripción de los hechos y actuación de la autoridad' },
     { narr: 1 }] },
@@ -682,6 +750,7 @@ function fileBase() {
 const fileName = () => fileBase() + '.pdf';
 
 function field(o) {
+  if (o.id === 'riesgo') return riesgoBlock(o); if (o.k === 'date') return dateBlock(o); if (o.k === 'time') return timeBlock(o); if (o.coord) return coordBlock(o); if (o.k === 'select' && o.o === YN) return yn(o.id, o.l);
   const w = el('label', 'fld' + (o.half ? ' half' : '') + (o.k === 'check' ? ' chk' : '')); w.htmlFor = 'f-' + o.id;
   let inp;
   if (o.k === 'select') { inp = el('select'); const b = el('option', '', 'Seleccione'); b.value = ''; inp.append(b); o.o.forEach(x => { const [v, l] = Array.isArray(x) ? x : [x, x]; const op = el('option', '', l); op.value = v; inp.append(op); }); }
@@ -719,11 +788,21 @@ function trimToPng(cv, maxW = 520) {
   const o = document.createElement('canvas'); o.width = Math.round(cw * s); o.height = Math.round(ch * s);
   o.getContext('2d').drawImage(cv, x0, y0, cw, ch, 0, 0, o.width, o.height); return o.toDataURL('image/png');
 }
-function saveSig(url) { sigURL = url; try { if (url) localStorage.setItem(SIGKEY, url); else localStorage.removeItem(SIGKEY); } catch (e) { say('La firma se usará ahora, pero este navegador no la pudo guardar.', 'err'); } }
+const LISTKEY = 'iph.firmas.v1';
+const sigList = () => { try { return JSON.parse(localStorage.getItem(LISTKEY) || '[]'); } catch (e) { return []; } };
+const putList = L => { try { localStorage.setItem(LISTKEY, JSON.stringify(L.slice(0, 8))); } catch (e) {} };
+function saveSig(url, replace) { const prevURL = sigURL; sigURL = url; try { if (url) { localStorage.setItem(SIGKEY, url); let L = sigList(); if (replace && L.length && L[0] === prevURL) L[0] = url; else { L = L.filter(x => x !== url); L.unshift(url); } putList(L); } else localStorage.removeItem(SIGKEY); } catch (e) { say('La firma se usará ahora, pero este navegador no la pudo guardar.', 'err'); } }
+/* La firma guardada se pinta con la tinta elegida (azul de bolígrafo o negra), conservando su trazo */
+async function sigCanvas(url = sigURL) {
+  const im = await loadImg(url), c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height), q = d.data;
+  const col = [24, 56, 170]; // tinta azul de bolígrafo
+  for (let i = 0; i < q.length; i += 4) { q[i] = col[0]; q[i + 1] = col[1]; q[i + 2] = col[2]; }
+  g.putImageData(d, 0, 0); return c;
+}
 async function getSigData() {
   if (!sigURL || V.firma === false) return null;
-  const im = await loadImg(sigURL), c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
-  const g = c.getContext('2d'); g.drawImage(im, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data, n = c.width * c.height;
+  const c = await sigCanvas(), g = c.getContext('2d'); const px = g.getImageData(0, 0, c.width, c.height).data, n = c.width * c.height;
   const rgb = new Uint8Array(n * 3), alpha = new Uint8Array(n);
   for (let i = 0; i < n; i++) { rgb[i * 3] = px[i * 4]; rgb[i * 3 + 1] = px[i * 4 + 1]; rgb[i * 3 + 2] = px[i * 4 + 2]; alpha[i] = px[i * 4 + 3]; }
   return { w: c.width, h: c.height, rgb, alpha };
@@ -737,19 +816,21 @@ function sigBlock() {
   const bDraw = el('button', 'btn ghost', 'Dibujar firma'); bDraw.type = 'button';
   const bUp = el('label', 'btn ghost', 'Subir foto o imagen'); const fi = el('input'); fi.type = 'file'; fi.accept = 'image/*'; fi.id = 'sigfile'; fi.hidden = true; bUp.append(fi);
   const bDel = el('button', 'btn ghost', 'Quitar'); bDel.type = 'button';
-  btns.append(bDraw, bUp, bDel);
+  const bSaved = el('button', 'btn ghost', 'Firmas guardadas'); bSaved.type = 'button';
+  btns.append(bDraw, bUp, bSaved, bDel);
   const pad = el('div', 'sigpad'); pad.hidden = true;
   const cv = el('canvas'); cv.width = 720; cv.height = 260; cv.id = 'sigcanvas';
-  const pb = el('div', 'btns'); const bClr = el('button', 'btn ghost', 'Limpiar'); bClr.type = 'button'; const bOk = el('button', 'btn pri', 'Guardar firma'); bOk.type = 'button'; const bX = el('button', 'btn ghost', 'Cancelar'); bX.type = 'button';
-  pb.append(bClr, bX, bOk); pad.append(el('span', 'hint', 'Firma con el dedo dentro del recuadro.'), cv, pb);
-  const refresh = () => { img.hidden = !sigURL; if (sigURL) img.src = sigURL; msg.textContent = sigURL ? 'Firma guardada solo en este teléfono. Otra persona que abra la página agrega la suya.' : 'Aún no hay firma. Sin ella, el PDF sale con la línea de firma vacía.'; use.hidden = !sigURL; bDel.hidden = !sigURL; };
+  const pb = el('div', 'btns'); const bClr = el('button', 'btn ghost', 'Limpiar'); bClr.type = 'button'; const bOk = el('button', 'btn pri', 'Listo'); bOk.type = 'button'; const bX = el('button', 'btn ghost', 'Cancelar'); bX.type = 'button';
+  pb.append(bClr, bX, bOk); pad.append(el('span', 'hint', 'Firma con el dedo dentro del recuadro. Se guarda sola; toca Listo al terminar.'), cv, pb);
+  const refresh = async () => { img.hidden = !sigURL; if (sigURL) { try { img.src = (await sigCanvas()).toDataURL(); } catch (e) { img.src = sigURL; } } msg.textContent = sigURL ? 'Firma guardada solo en este teléfono. Otra persona que abra la página agrega la suya.' : 'Aún no hay firma. Sin ella, el PDF sale con la línea de firma vacía.'; use.hidden = !sigURL; bDel.hidden = !sigURL; };
   const g = cv.getContext('2d'); g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#12238f';
   let down = false, last = null;
   const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
   cv.addEventListener('pointerdown', e => { down = true; cv.setPointerCapture(e.pointerId); last = pt(e); g.beginPath(); g.moveTo(...last); g.lineTo(last[0] + .1, last[1] + .1); g.stroke(); });
   cv.addEventListener('pointermove', e => { if (!down) return; const p = pt(e); g.beginPath(); g.moveTo(...last); g.lineTo(...p); g.stroke(); last = p; });
-  const up = () => { down = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  bDraw.addEventListener('click', () => { g.clearRect(0, 0, cv.width, cv.height); pad.hidden = false; cv.scrollIntoView({ block: 'center' }); });
+  let st = 0, added = false; const auto = () => { clearTimeout(st); st = setTimeout(() => { const u = trimToPng(cv); if (u) { saveSig(u, added); added = true; V.firma = true; cb.checked = true; persist(); refresh(); } }, 500); };
+  const up = () => { if (down) auto(); down = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  bDraw.addEventListener('click', () => { added = false; g.clearRect(0, 0, cv.width, cv.height); pad.hidden = false; cv.scrollIntoView({ block: 'center' }); });
   bClr.addEventListener('click', () => g.clearRect(0, 0, cv.width, cv.height));
   bX.addEventListener('click', () => { pad.hidden = true; });
   bOk.addEventListener('click', () => { const u = trimToPng(cv); if (!u) { say('Dibuja tu firma primero.', 'err'); return; } saveSig(u); V.firma = true; cb.checked = true; persist(); pad.hidden = true; refresh(); say('Firma guardada.', 'ok'); });
@@ -766,7 +847,22 @@ function sigBlock() {
     } catch (e) { say('No se pudo leer la firma. Usa una foto con la firma en tinta oscura sobre papel blanco.', 'err'); }
     fi.value = '';
   });
-  b.append(prev, msg, use, btns, pad); refresh(); return b;
+    bSaved.addEventListener('click', async () => {
+    const L = sigList(); const m = el('div', 'sigmodal'); m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Firmas guardadas');
+    const box = el('div', 'sigmbox'); const top = el('div', 'sigmtop'); const cls = el('button', 'btn ghost', 'Cerrar'); cls.type = 'button'; top.append(el('b', '', 'Firmas guardadas'), cls); box.append(top);
+    const close = () => m.remove(); cls.addEventListener('click', close); m.addEventListener('click', e => { if (e.target === m) close(); });
+    if (!L.length) box.append(el('p', 'hint', 'Aún no hay firmas guardadas. Dibuja o sube una y aparecerá aquí.'));
+    const list = el('div', 'siglist'); box.append(list, el('p', 'hint', 'Toca una firma para usarla. Se guardan solo en este teléfono.'));
+    for (const u of L) {
+      const it = el('div', 'sigitem' + (u === sigURL ? ' cur' : '')); const pick = el('button', 'sigpick'); pick.type = 'button'; pick.setAttribute('aria-label', 'Usar esta firma');
+      const im = el('img'); im.alt = 'Firma guardada'; try { im.src = (await sigCanvas(u)).toDataURL(); } catch (e) { im.src = u; } pick.append(im);
+      pick.addEventListener('click', () => { saveSig(u); V.firma = true; cb.checked = true; persist(); refresh(); close(); say('Firma lista para usarse.', 'ok'); });
+      const del = el('button', 'btn ghost', 'Borrar'); del.type = 'button'; del.addEventListener('click', () => { putList(sigList().filter(x => x !== u)); it.remove(); });
+      it.append(pick, del); list.append(it);
+    }
+    m.append(box); document.body.append(m);
+  });
+  b.append(el('span', 'lab', 'Firma'), prev, msg, use, btns, pad); refresh(); return b;
 }
 
 /* ---------- Croquis: imagen ajustable dentro del recuadro de la hoja 3 ---------- */
@@ -841,6 +937,182 @@ function mapBlock() {
   b.append(cv, modes, zrow, btns, hint);
   upd(); return b;
 }
+/* ---------- Formulario con aspecto del IPH: casillas, bandas, orden y nombres del formato ---------- */
+const IPHUI = {};
+let POP = null;
+function closePop() { if (POP) { POP.remove(); POP = null; } }
+document.addEventListener('click', e => { if (POP && !POP.contains(e.target) && !e.target.closest('.xb')) closePop(); });
+/* ventanita con dos opciones; tocar la opción ya elegida la quita */
+function openPop(anchor, items, cur, set) {
+  closePop(); const p = el('div', 'xpop'); p.setAttribute('role', 'menu');
+  items.forEach(([v, t, a]) => {
+    const b = el('button', v === '/' ? 'z' : '', v === '/' ? '' : t); b.type = 'button'; b.setAttribute('aria-label', a || t); if (cur === v) b.classList.add('on');
+    b.addEventListener('click', ev => { ev.stopPropagation(); set(cur === v ? '' : v); closePop(); }); p.append(b);
+  });
+  anchor.parentElement.style.position = 'relative'; anchor.parentElement.append(p); POP = p;
+}
+const XS = [['X', 'X', 'Marcar con X'], ['/', '/', 'Tachar con diagonal']];
+/* casilla de marca: X o / (tachada). get/set leen y guardan; onch avisa del cambio */
+function markBox(get, set, onch, items = XS) {
+  const b = el('button', 'xb'); b.type = 'button';
+  const draw = () => { const v = get(); b.textContent = v === '/' || !v ? '' : (v === 'X' ? 'X' : v); b.classList.toggle('zero', v === '/'); b.classList.toggle('txt', v === 'Sí'); b.setAttribute('aria-label', v === 'X' ? 'Marcada con X' : v === '/' ? 'Tachada' : v || 'Sin marcar'); };
+  b.addEventListener('click', e => { e.stopPropagation(); openPop(b, items, get(), v => { set(v); persist(); draw(); if (onch) onch(v); }); });
+  b._draw = draw; draw(); return b;
+}
+const vmark = id => () => V[id] === true ? 'X' : (V[id] || '');
+const smark = id => v => { V[id] = v; };
+/* casillas excluyentes (Sí/No): tocar una pone la X y quita la otra */
+function choice(id, opts, cls, cb) {
+  const w = el('div', 'choice ' + (cls || '')); const bs = [];
+  const draw = () => bs.forEach(([b, o]) => { b.textContent = V[id] === o ? 'X' : ''; b.setAttribute('aria-pressed', V[id] === o); });
+  opts.forEach(o => {
+    const r = el('div', 'copt'); const b = el('button', 'xb'); b.type = 'button'; b.setAttribute('role', 'checkbox'); b.setAttribute('aria-label', o);
+    b.addEventListener('click', () => { V[id] = V[id] === o ? '' : o; persist(); draw(); if (cb) cb(V[id]); });
+    r.append(el('span', '', o), b); w.append(r); bs.push([b, o]);
+  });
+  draw(); return w;
+}
+function yn(id, l, cb) { const w = el('div', 'ynrow'); w.append(el('span', 'lab', l), choice(id, ['Sí', 'No'], '', cb)); return w; }
+const band = t => el('div', 'iband', t);
+const apt = t => el('div', 'iapt', t);
+const grid = (cls, ...k) => { const g = el('div', 'igrid ' + (cls || '')); g.append(...k); return g; };
+const fx = (id, l, o = {}) => field({ id, l, ...o });
+
+/* n casillas de un dígito, teclado numérico, avanza sola. groups/names: separa en grupos con su nombre abajo (DD MM AAAA) */
+function digitsEl(n, init, onch, pad, groups, names) {
+  const w = el('div', 'digs'); const ins = [];
+  const get = () => ins.map(x => x.value).join('');
+  const put = s => ins.forEach((x, i) => x.value = s[i] || '');
+  const gs = groups || [n]; let gi = 0, left = gs[0], cur = null;
+  const newG = () => { const g = el('div', 'dgrp'); if (groups) g.style.flex = gs[gi] + ' 1 0'; const c = el('div', 'dcells'); g.append(c); if (names) g.append(el('span', 'dtn', names[gi])); w.append(g); return c; };
+  cur = newG();
+  for (let i = 0; i < n; i++) {
+    if (left === 0) { gi++; left = gs[gi]; cur = newG(); }
+    left--;
+    const x = el('input', 'dig'); x.inputMode = 'numeric'; x.autocomplete = 'off'; x.setAttribute('aria-label', 'dígito ' + (i + 1)); x.value = init[i] || '';
+    x.addEventListener('focus', () => x.select());
+    x.addEventListener('input', () => {
+      const v = x.value.replace(/\D/g, ''); if (v.length > 1) { for (let k = 0; k < v.length && i + k < n; k++) ins[i + k].value = v[k]; ins[Math.min(n - 1, i + v.length - 1)].focus(); } else x.value = v;
+      if (v && i < n - 1 && v.length === 1) ins[i + 1].focus(); onch(get());
+    });
+    x.addEventListener('keydown', e => { if (e.key === 'Backspace' && !x.value && i > 0) { e.preventDefault(); ins[i - 1].value = ''; ins[i - 1].focus(); onch(get()); } });
+    x.addEventListener('focusout', e => { if (pad && !w.contains(e.relatedTarget)) { const g = get(); if (g) { put(g.padStart(n, '0')); onch(get()); } } });
+    ins.push(x); cur.append(x);
+  }
+  return { el: w, get, put, dis: f => ins.forEach(x => { x.disabled = f; }), first: () => ins[0].focus() };
+}
+/* fecha y hora: una casilla completa; al tocarla se abre el calendario / el selector de hora. Fecha con botón Hoy */
+function dateBlock(o) {
+  const w = el('div', 'fld dtw'); const lr = el('div', 'dlab'); lr.append(el('span', 'lab', o.l));
+  const i = el('input'); i.type = 'date'; i.id = 'f-' + o.id; i.value = V[o.id] || '';
+  i.addEventListener('input', () => { V[o.id] = i.value; persist(); });
+  const b = el('button', 'mini', 'Hoy'); b.type = 'button'; b.addEventListener('click', () => { i.value = todayISO(); V[o.id] = i.value; persist(); });
+  lr.append(b); w.append(lr, i); return w;
+}
+function timeBlock(o) {
+  const w = el('div', 'fld dtw'); w.append(el('span', 'lab', o.l));
+  const i = el('input'); i.type = 'time'; i.id = 'f-' + o.id; i.value = V[o.id] || ''; i.addEventListener('input', () => { V[o.id] = i.value; persist(); });
+  w.append(i); return w;
+}
+/* Tipo de riesgo presentado: Sociales / Naturales / Ninguno; Especifique desaparece con Ninguno */
+function riesgoBlock(o) {
+  const w = el('div', 'fld'); w.append(el('span', 'lab', 'Tipo de riesgo presentado'));
+  const OPT = ['Sociales', 'Naturales', 'Ninguno']; const bx = []; const row = el('div', 'riesgo');
+  const redraw = () => bx.forEach(b => b._draw());
+  OPT.forEach(op => {
+    const c = el('div', 'rcol'); c.append(el('span', '', op));
+    const get = () => V.riesgo === op ? 'X' : (V['rz_' + op] || '');
+    const set = v => { if (v === 'X') V.riesgo = op; else { if (V.riesgo === op) V.riesgo = ''; } V['rz_' + op] = v === '/' ? '/' : ''; };
+    const b = markBox(get, set, () => { redraw(); apply(); }); bx.push(b); c.append(b); row.append(c);
+  });
+  const esp = el('div', 'fld'); const ei = el('input', 'cap'); ei.id = 'f-esp'; ei.value = V.esp || ''; ei.addEventListener('input', () => { V.esp = ei.value; persist(); });
+  esp.append(el('span', 'lab', 'Especifique'), ei);
+  const apply = () => { esp.hidden = V.riesgo === 'Ninguno'; if (esp.hidden) { V.esp = ''; ei.value = ''; } };
+  w.append(row, esp); apply(); return w;
+}
+function coordBlock(o) {
+  const w = el('div', 'fld'); w.append(el('span', 'lab', o.l));
+  const [a0 = '', b0 = ''] = String(V[o.id] || '').replace('-', '').split('.');
+  let a = a0, b = b0; const upd = () => { V[o.id] = (a || b) ? (a + '.' + b) : ''; persist(); };
+  const ia = digitsEl(o.coord, a0, v => { a = v; upd(); if (v.length === o.coord) ib.first(); });
+  const ib = digitsEl(7, b0, v => { b = v; upd(); });
+  const r = el('div', 'coordrow'); r.append(ia.el, el('span', 'dot', '.'), ib.el); w.append(r);
+  return w;
+}
+function anxRow(K, name, hint, o = {}) {
+  const id = o.id || 'anx' + K, mk = o.mk || 'm' + K; if (!V[mk] && V[id]) V[mk] = 'X';
+  const w = el('div', 'anxrow'); w.append(el('span', 'anxn', o.label || `${K}) ${name}`));
+  const r = el('div', 'anxin'); let dg;
+  const apply = () => { const x = V[mk] === 'X'; dg.dis(!x); r.classList.toggle('slash', V[mk] === '/'); };
+  dg = digitsEl(3, V[id] || '', v => { V[id] = v; persist(); }, true);
+  r.append(markBox(vmark(mk), smark(mk), v => { if (v !== 'X') { V[id] = ''; dg.put(''); } apply(); if (v === 'X') dg.first(); }), dg.el);
+  apply(); w.append(r); if (hint) w.append(el('span', 'hint', hint)); return w;
+}
+function condBox(id, label, mkId, showOn, ph) { // casilla + cuadro de texto que aparece solo con la opción indicada
+  const w = el('div', 'fld condf');
+  const inp = el('input', 'cap'); inp.id = 'f-' + id; inp.value = V[id] || ''; inp.placeholder = ph || '';
+  inp.addEventListener('input', () => { V[id] = inp.value; persist(); });
+  const apply = () => { inp.hidden = V[mkId] !== showOn; if (inp.hidden) { inp.value = ''; V[id] = ''; } };
+  if (!V[mkId] && V[id]) V[mkId] = showOn;
+  return { w, inp, apply };
+}
+
+IPHUI['Portada'] = body => {
+  body.append(fx('titulo', 'Nombre del PDF', { file: 1, h: 'Ej. IPH Menor extraviado Palacio. Así se llamará el archivo.' }));
+  body.append(band('NÚMERO DE REFERENCIA'), refBlock());
+  body.append(band('NÚMERO DE FOLIO ASIGNADO POR EL SISTEMA'), fx('folio', 'Número de folio', { num: 1, max: 9 }));
+};
+IPHUI['Sección 1. Puesta a disposición'] = body => {
+  body.append(apt('Apartado 1.1 Fecha y hora de la puesta a disposición'), grid('two top', fx('fecha1', 'Fecha', { k: 'date' }), fx('hora1', 'Hora', { k: 'time' })));
+  body.append(band('Anexos entregados'), el('span', 'hint', 'Toca la casilla: X para marcarlo y escribir la cantidad (001, 002…), / para tacharlo.'));
+  const L = el('div', 'anxcol'), R = el('div', 'anxcol');
+  L.append(anxRow('A', 'Detención(es)'), anxRow('B', 'Informe del uso de la fuerza'), anxRow('C', 'Inspección de vehículo'), anxRow('D', 'Inventario de armas y objetos'));
+  R.append(anxRow('E', 'Entrevistas'), anxRow('F', 'Entrega - recepción del lugar de la intervención'), anxRow('G', 'Continuación de la narrativa de los hechos y/o entrevista', 'Se llena sola si la narrativa pasa de la hoja 4.'));
+  R.append(anxRow('', '', null, { id: 'noanxq', mk: 'noanx', label: 'Otros: No se entregan Anexos' }));
+  body.append(grid('two top', L, R));
+  /* documentación complementaria: Sí muestra los tipos, No los oculta */
+  const tipos = el('div', 'cond');
+  const showT = () => { tipos.hidden = V.doc !== 'Sí'; };
+  body.append(band('¿Anexa documentación complementaria?'), yn('doc', 'Señale con una "X"', showT));
+  tipos.append(el('span', 'lab', 'Tipo de documentación (señale con una "X")'));
+  const t = el('div', 'tipos');
+  [['dfoto', 'Fotografías'], ['daud', 'Audio'], ['dvid', 'Videos'], ['dcert', 'Certificados médicos']].forEach(([id, l]) => { const r = el('div', 'copt'); r.append(el('span', '', l), markBox(vmark(id), smark(id))); t.append(r); });
+  tipos.append(t);
+  const od = condBox('dotra', 'Otra', 'dotra_m', 'X', 'Otra (¿Cuál?)'); const orr = el('div', 'copt'); orr.append(el('span', '', 'Otra (¿Cuál?)'), markBox(vmark('dotra_m'), smark('dotra_m'), () => { od.apply(); }));
+  od.w.append(od.inp); od.apply(); tipos.append(orr, od.w); body.append(tipos); showT();
+  body.append(band('Datos de quien realiza la puesta a disposición'),
+    grid('three', fx('ap1', 'Primer apellido', { cap: 1 }), fx('ap2', 'Segundo apellido', { cap: 1 }), fx('nom', 'Nombre(s)', { cap: 1 })),
+    grid('two', fx('ads', 'Adscripción', { cap: 1 }), fx('car', 'Cargo/grado', { cap: 1 })), sigBlock());
+  const fis = el('div', 'cond'); const inner = el('div', 'fisin');
+  if (['f1', 'f2', 'f3', 'f4', 'f5', 'f6'].some(k => V[k]) && !V.fis) V.fis = 'Sí';
+  const showF = () => { inner.hidden = V.fis !== 'Sí'; };
+  inner.append(band('Fiscal/Autoridad que recibe la puesta a disposición'), grid('three', fx('f1', 'Primer apellido', { cap: 1 }), fx('f2', 'Segundo apellido', { cap: 1 }), fx('f3', 'Nombre(s)', { cap: 1 })),
+    fx('f4', 'Fiscalía/Autoridad', { cap: 1 }), grid('two', fx('f5', 'Adscripción', { cap: 1 }), fx('f6', 'Cargo', { cap: 1 })));
+  fis.append(yn('fis', '¿Se llena Fiscal/Autoridad que recibe la puesta a disposición?', showF), inner); body.append(fis); showF();
+};
+IPHUI['Sección 2. Primer respondiente'] = body => {
+  body.append(apt('Apartado 2.1 Datos de identificación'),
+    grid('three', fx('r1', 'Primer apellido', { cap: 1 }), fx('r2', 'Segundo apellido', { cap: 1 }), fx('r3', 'Nombre(s)', { cap: 1 })),
+    el('span', 'hint', 'Si lo dejas vacío usa los de quien realiza la puesta a disposición.'));
+  body.append(fx('inst', 'Institución a la que pertenece', { k: 'select', o: INST }));
+  body.append(grid('two', fx('instd', 'Entidad federativa o municipio de adscripción', { cap: 1 }), fx('cargo2', '¿Cuál es su grado o cargo?', { cap: 1 })));
+  /* unidad: Sí abre el cuadro para escribir; X = No aplica */
+  const u = condBox('unidad', '', 'unidad_m', 'Sí', 'Unidad (escribe aquí)');
+  const ur = el('div', 'ynrow'); ur.append(el('span', 'lab', '¿En qué unidad arribó al lugar de la intervención?'),
+    markBox(vmark('unidad_m'), smark('unidad_m'), () => { u.apply(); if (V.unidad_m === 'Sí') u.inp.focus(); }, [['Sí', 'Sí'], ['X', 'X', 'X: No aplica']]));
+  u.w.append(u.inp); u.apply(); body.append(ur, u.w, el('span', 'hint', 'Sí = escribir la unidad. X = No aplica.'));
+  const cu = digitsEl(3, V.cuan || '', v => { V.cuan = v; persist(); }, true);
+  const cw = el('div', 'ynrow'); cw.append(el('span', 'lab', '¿Cuántos? (001, 002…)'), cu.el);
+  body.append(yn('mas', '¿Arribó más de un elemento al lugar de la intervención?'), cw);
+};
+
+IPHUI['Sección 3. Conocimiento del hecho y seguimiento de la actuación de la autoridad'] = body => {
+  body.append(apt('Apartado 3.1 Conocimiento del hecho por el primer respondiente'),
+    fx('como', '¿Cómo se enteró del hecho?', { k: 'select', o: COMO }), fx('n911', '911 No. (sólo en caso de contar con él)', { num: 1, max: 21 }));
+  body.append(apt('Apartado 3.2 Seguimiento de la actuación de la autoridad'));
+  const col = (t, f, h) => { const c = el('div', 'tcol'); c.append(el('b', 'tcap', t), fx(f, 'Fecha', { k: 'date' }), fx(h, 'Hora', { k: 'time' })); return c; };
+  body.append(grid('two top', col('Conocimiento del hecho', 'fc', 'hc'), col('Arribo al lugar', 'fa', 'ha')));
+};
 /* ---------- Número de referencia: una fila compacta, como en el IPH ---------- */
 const REF = [['r_edo', 'EDO', 2], ['r_inst', 'INST', 2], ['r_gob', 'GOB', 2], ['r_mpio', 'MPIO', 3], ['r_dd', 'DD', 2], ['r_mm', 'MM', 2], ['r_aaaa', 'AAAA', 4], ['r_hh', 'HH', 2], ['r_mi', 'MM', 2]];
 const composeRef = () => REF.map(r => (V[r[0]] || '').trim().toUpperCase()).join('');
@@ -855,19 +1127,30 @@ function updRef() {
   const c = document.getElementById('refcount'); if (!c) return; const n = composeRef().length;
   c.textContent = n + '/21'; document.getElementById('refbox').dataset.ok = n === 21 ? '1' : '';
 }
+const todayISO = () => { const n = new Date(); return `${n.getFullYear()}-${pad2(n.getMonth() + 1)}-${pad2(n.getDate())}`; };
 function refBlock() {
   const b = el('div', 'refbox'); b.id = 'refbox';
   const top = el('div', 'reftop'); top.append(el('span', 'lab', 'Número de referencia'), el('span', 'refcount', '')); top.lastChild.id = 'refcount';
+  const hoy = el('div', 'refgrid refhoy'); const hb = el('button', 'mini', 'Hoy'); hb.type = 'button'; hb.style.gridColumn = '10 / span 7'; hoy.append(hb);
   const grid = el('div', 'refgrid'); const names = el('div', 'refgrid refnames');
-  REF.forEach(([id, ab, n], i) => {
+  const nx = (i) => { const n = REF[i + 1]; if (n) { const e = document.getElementById('f-' + n[0]); if (e) e.focus(); } };
+  REF.slice(0, 4).forEach(([id, ab, n], i) => {
     const inp = el('input'); inp.id = 'f-' + id; inp.name = id; inp.maxLength = n; inp.value = V[id] || ''; inp.autocomplete = 'off'; inp.style.gridColumn = 'span ' + n;
     inp.setAttribute('aria-label', 'Número de referencia · ' + ab);
     if (id === 'r_inst') { inp.classList.add('cap'); inp.autocapitalize = 'characters'; } else { inp.inputMode = 'numeric'; inp.pattern = '[0-9]*'; }
-    inp.addEventListener('input', () => { if (id !== 'r_inst') inp.value = inp.value.replace(/\D/g, ''); V[id] = inp.value; persist(); updRef(); if (inp.value.length === n && REF[i + 1]) { const nx = document.getElementById('f-' + REF[i + 1][0]); if (nx) nx.focus(); } });
+    inp.addEventListener('input', () => { if (id !== 'r_inst') inp.value = inp.value.replace(/\D/g, ''); V[id] = inp.value; persist(); updRef(); if (inp.value.length === n) nx(i); });
     grid.append(inp); const nm = el('span', '', ab); nm.style.gridColumn = 'span ' + n; names.append(nm);
   });
-  const bt = el('button', 'linkbtn', 'Usar la fecha y hora de la puesta a disposición (1.1)'); bt.type = 'button'; bt.addEventListener('click', refFromDate);
-  b.append(top, grid, names, bt); setTimeout(updRef, 0); return b;
+  /* fecha y hora: una casilla cada una; al tocarla se abre el calendario / el selector de hora */
+  const di = el('input'); di.type = 'date'; di.id = 'f-r_fecha'; di.style.gridColumn = 'span 7'; di.setAttribute('aria-label', 'Número de referencia · fecha (DD MM AAAA)');
+  const ti = el('input'); ti.type = 'time'; ti.id = 'f-r_hora'; ti.style.gridColumn = 'span 5'; ti.setAttribute('aria-label', 'Número de referencia · hora (HH MM)');
+  const loadD = () => { di.value = (V.r_aaaa && V.r_mm && V.r_dd) ? `${V.r_aaaa}-${V.r_mm}-${V.r_dd}` : ''; ti.value = (V.r_hh && V.r_mi) ? `${V.r_hh}:${V.r_mi}` : ''; };
+  const saveD = () => { const f = di.value || '', h = ti.value || ''; V.r_dd = f ? f.slice(8, 10) : ''; V.r_mm = f ? f.slice(5, 7) : ''; V.r_aaaa = f ? f.slice(0, 4) : ''; V.r_hh = h ? h.slice(0, 2) : ''; V.r_mi = h ? h.slice(3, 5) : ''; persist(); updRef(); };
+  di.addEventListener('input', saveD); ti.addEventListener('input', saveD); hb.addEventListener('click', () => { di.value = todayISO(); saveD(); });
+  loadD(); grid.append(di, ti);
+  [['DD / MM / AAAA', 7], ['HH : MM', 5]].forEach(([t, n]) => { const nm = el('span', '', t); nm.style.gridColumn = 'span ' + n; names.append(nm); });
+  const bt = el('button', 'linkbtn', 'Usar la fecha y hora de la puesta a disposición (1.1)'); bt.type = 'button'; bt.addEventListener('click', () => { refFromDate(); loadD(); });
+  b.append(top, hoy, grid, names, bt); setTimeout(updRef, 0); return b;
 }
 
 /* ---------- Narrativa: pegar limpio, corregir, tamaño de letra ---------- */
@@ -890,18 +1173,12 @@ function narrBlock() {
   undo.addEventListener('click', () => { if (prev != null) { ta.value = prev; V.narr = prev; persist(); } note.hidden = true; });
   const row = el('div', 'btns');
   const fix = el('button', 'btn pri', 'Corregir narrativa'); fix.type = 'button';
-  const base = el('button', 'btn ghost', 'Insertar narrativa base'); base.type = 'button';
   fix.addEventListener('click', () => {
     if (!ta.value.trim()) { showNote('Primero escribe o pega la narrativa.', null); return; }
     const before = ta.value, r = corregirTexto(before); ta.value = r.text; V.narr = r.text; persist();
     showNote((r.cambios ? `Listo: ${r.cambios} correcciones (símbolos, espacios, mayúsculas y acentos comunes).` : 'No encontré nada que corregir.') + (r.campos ? ` Quedan ${r.campos} [campos] por llenar.` : ''), r.cambios ? before : null);
   });
-  base.addEventListener('click', () => {
-    if (ta.value.trim() && base.dataset.arm !== '1') { base.dataset.arm = '1'; base.textContent = 'Toca otra vez para reemplazar'; setTimeout(() => { base.dataset.arm = ''; base.textContent = 'Insertar narrativa base'; }, 3500); return; }
-    const before = ta.value; ta.value = NARR_BASE; V.narr = NARR_BASE; persist(); base.dataset.arm = ''; base.textContent = 'Insertar narrativa base';
-    showNote('Se insertó la narrativa base. Reemplaza lo que está entre [corchetes].', before || null);
-  });
-  row.append(fix, base);
+  row.append(fix);
   b.append(lb, ta, row, note, sz, el('span', 'hint', 'La narrativa se acomoda en la hoja 4 y, si no cabe, sigue sola en el Anexo G con la misma letra. El corrector arregla símbolos, espacios, mayúsculas y los acentos más comunes; lo demás el teléfono lo subraya en rojo.'));
   return b;
 }
@@ -921,6 +1198,7 @@ function build() {
     const d = el('details', 'card'); if (sec.open) d.open = true;
     const sm = el('summary'); sm.append(el('span', 'st', sec.t)); d.append(sm);
     const body = el('div', 'body');
+    if (typeof IPHUI !== 'undefined' && IPHUI[sec.t]) { IPHUI[sec.t](body); d.append(body); root.append(d); return; }
     sec.f.forEach(o => body.append(o.g ? el('h3', '', o.g) : o.map ? mapBlock() : o.sig ? sigBlock() : o.ref ? refBlock() : o.narr ? narrBlock() : field(o)));
     d.append(body); root.append(d);
   });
@@ -948,7 +1226,7 @@ async function shareFile(name, blob) {
 
 /* ---------- Vista previa ---------- */
 let PV = null;
-async function collectData() { const d = { ...V }; d.refnum = composeRef(); d.__map = await renderMapJpeg(); d.__firma = await getSigData(); return d; }
+async function collectData() { const d = { ...V }; ['dfoto','daud','dvid','dcert','noanx'].forEach(k => { if (d[k] === true) d[k] = 'X'; else if (d[k] === false) d[k] = ''; }); d.refnum = composeRef(); d.__map = await renderMapJpeg(); d.__firma = await getSigData(); return d; }
 function closePreview() { $('#pv').hidden = true; document.documentElement.style.overflow = ''; $('#go').focus(); }
 async function openPreview() {
   const btn = $('#go'); btn.disabled = true; say('Armando la vista previa…');
@@ -999,6 +1277,10 @@ $('#pvback').addEventListener('click', closePreview);
 $('#pvdl').addEventListener('click', () => pvAct('save')); $('#pvsh').addEventListener('click', () => pvAct('share'));
 $('#pv-titulo').addEventListener('input', e => { V.titulo = e.target.value; persist(); const f = document.getElementById('f-titulo'); if (f) f.value = V.titulo; updFile(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pv').hidden) closePreview(); });
+
+/* sin zoom por pellizco ni desplazamiento lateral */
+['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+try { const mv = document.querySelector('meta[name=viewport]'); if (mv) mv.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'); } catch (e) {}
 
 </script>
 
