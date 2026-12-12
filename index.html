@@ -353,13 +353,13 @@ function page1(p, d, im) {
   const A = [['A', 'Detención(es)', 51, 258, 289, 331], ['B', 'Informe del uso de la fuerza', 51, 258, 289, 356], ['C', 'Inspección de vehículo', 51, 258, 289, 381], ['D', 'Inventario de armas y objetos', 51, 258, 289, 409],
     ['E', 'Entrevistas', 355, 717, 748, 331], ['F', 'Entrega - recepción del lugar de la intervención', 355, 717, 748, 356], ['G', 'Continuación de la narrativa de los hechos y/o entrevista', 355, 717, 748, 381]];
   A.forEach(([k, name, lx, bx, qx, y]) => {
-    const q0 = pad3(d['anx' + k]); const mk = d['m' + k] != null && d['m' + k] !== '' ? d['m' + k] : (q0 ? 'X' : ''); const on = mk === 'X'; const q = on ? q0 : '';
+    const q0 = pad3(d['anx' + k]); const mk = d['m' + k] === true ? 'X' : (d['m' + k] || (q0 ? 'X' : '/')); const on = mk === 'X'; const q = on ? q0 : '';
     lbl(p, `anexo ${k})`, lx, y, { font: 'B', size: 7.6 }); lbl(p, name, lx + p.sw(`anexo ${k})`, 7.6, 'B') / K + 6, y, { size: 7.6 });
     chk(p, bx, y - 12, on); cells(p, qx, y - 12, 3, 16, 16, q);
     if (mk === '/') p.line(bx - 4, y + 5, qx + 50, y - 14, { lw: 0.8 });
   });
   lbl(p, 'Otros:', 355, 409, { font: 'B', size: 7.6 }); lbl(p, 'No se entregan Anexos', 355 + p.sw('Otros:', 7.6, 'B') / K + 6, 409, { size: 7.6 }); chk(p, 717, 397, d.noanx === 'X'); cells(p, 748, 397, 3, 16, 16, d.noanx === 'X' ? pad3(d.noanxq) : '');
-  if (d.noanx === '/') p.line(713, 414, 798, 395, { lw: 0.8 });
+  if (d.noanx !== 'X') p.line(713, 414, 798, 395, { lw: 0.8 });
   p.line(33, 419, 812, 419);
   p.text('¿Anexa documentación', 100, 449, { size: 7.6, align: 'c' }); p.text('complementaria?', 100, 461, { size: 7.6, align: 'c' });
   lbl(p, 'Sí', 177, 438, { size: 7.6 }); chk(p, 194, 427, d.doc === 'Sí', 16);
@@ -401,7 +401,7 @@ function page2(p, d) {
   p.line(33, 240, 812, 240);
   lbl(p, '¿Cuál es su grado o cargo?', 51, 256, { size: 7.8 }); p.dotted(352, 654, 259); val(p, up(d.cargo2 || d.car), 503, 256, { align: 'c' });
   lbl(p, '¿En qué unidad arribó al lugar de la intervención?', 51, 280, { size: 7.8 }); p.dotted(352, 654, 283); val(p, up(d.unidad), 503, 280, { align: 'c' });
-  lbl(p, 'No aplica', 688, 280, { size: 7.6 }); chk(p, 749, 268, !d.unidad);
+  lbl(p, 'No aplica', 688, 280, { size: 7.6 }); chk(p, 749, 268, d.unidad_m === 'X');
   lbl(p, '¿Arribó más de un elemento al lugar de la intervención?', 51, 303, { size: 7.8 });
   lbl(p, 'Sí', 372, 303, { size: 7.6 }); chk(p, 384, 292, d.mas === 'Sí'); lbl(p, '¿Cuántos?', 422, 302, { size: 7.6 });
   cells(p, 481, 291, 3, 16, 16, d.mas === 'Sí' ? pad3(d.cuan) : ''); p.text('(001,002,…,010,…,)', 532, 302, { size: 5.8, font: 'I' });
@@ -596,7 +596,7 @@ function pageA(p, d, P, i) {
   aMk(p, 497, 749, yes(P.del, 'Sí')); aMk(p, 764.2, 749, yes(P.del, 'No')); if (P.del === 'Sí') aCtr(p, P.del_c, 560.1, 733.7, 759.3);
   aCtr(p, P.f_ap1, 64.1, 274.1, 803.6); aCtr(p, P.f_ap2, 304.7, 513.8, 803.6); aCtr(p, P.f_nom, 544.3, 781, 803.6);
   /* teléfono: lada (3) + número (10) */
-  aWhite(p, 142, 827.5, 168, 20); const tl = (P.tel || '').replace(/\D/g, ''); const eL = aE(144, 3), eT = aE(199.3, 10);
+  aWhite(p, 142, 827.5, 168, 20); const tl = (P.tel || '').replace(/[^\d+]/g, ''); const eL = aE(144, 3), eT = aE(199.3, 10);
   aBox(p, eL, 829, 17); aBox(p, eT, 829, 17);
   if (P.tel_np !== 'X') { aCells(p, aPairs(eL), tl.slice(0, 3), 829, 17); aCells(p, aPairs(eT), tl.slice(3, 13), 829, 17); } aMk(p, 607.4, 829, P.tel_np, 15.8, 17);
   /* ---- hoja 2 ---- */
@@ -614,14 +614,19 @@ function pageA(p, d, P, i) {
   aMk(p, 288.9, 67, yes(P.tras, 'Fiscalía/Agencia')); aMk(p, 447.7, 67, yes(P.tras, 'Hospital')); aMk(p, 653.8, 67, yes(P.tras, 'Otra dependencia'));
   if (P.tras === 'Otra dependencia') aCtr(p, P.tras_c, 159.8, 796.8, 98.6);
   if (P.obs) p.wrap(up(P.obs), 744 * K, VALSZ).slice(0, 5).forEach((l, k) => p.text(l, 52, [161.7, 187.4, 213, 238.6, 264.3][k] - 3, { size: VALSZ, color: INK }));
-  aCtr(p, d.r1 || d.ap1, 48.3, 274.1, 308.6); aCtr(p, d.r2 || d.ap2, 304.7, 513.8, 308.6); aCtr(p, d.r3 || d.nom, 544.3, 796.7, 308.6);
-  aCtr(p, d.ads, 128.2, 274.1, 343.1); aCtr(p, d.cargo2 || d.car, 383.6, 529.5, 343.1);
-  if (d.__firma) { const r = fitBox(d.__firma.w, d.__firma.h, 610, 320, 184, 25); p.image('firma', ...r); }
+  respRow(p, d, P, 311.6, 346.1);
 }
 const anxPersonas = d => { const q = parseInt(d.anxA, 10) || 0, m = d.mA; const n = (m === 'X' || (!m && q)) ? Math.min(q, 20) : 0; const L = d.det || []; return Array.from({ length: n }, (_, i) => L[i] || {}); };
 /* ---- Anexo E. Entrevistas: 2 hojas por persona, fiel al formato oficial (medidas tomadas del PDF oficial, hojas 12 y 13) ---- */
 const E_ROWS = [584.8, 610.4, 636, 661.7, 687.3, 713, 738.6, 764.2, 789.9, 815.5, 841.2, 866.8];
 const anxEntrevistas = d => { const q = parseInt(d.anxE, 10) || 0, m = d.mE; const n = (m === 'X' || (!m && q)) ? Math.min(q, 20) : 0; const L = d.entr || []; return Array.from({ length: n }, (_, i) => L[i] || {}); };
+/* Datos del primer respondiente que realizó la entrevista / el informe: salen solos con los de la Sección 2 y se pueden cambiar a mano */
+const respDef = d => [d.r1 || d.ap1, d.r2 || d.ap2, d.r3 || d.nom, d.ads, d.cargo2 || d.car].map(x => x || '');
+function respRow(p, d, P, yn, ya) {
+  const df = respDef(d), v = P.qman ? [P.q1, P.q2, P.q3, P.qa, P.qc].map(x => x || '') : df; const same = !P.qman || v.slice(0, 3).every((x, i) => up(x) === up(df[i]));
+  aCtr(p, v[0], 48.3, 274.1, yn - 3); aCtr(p, v[1], 304.7, 513.8, yn - 3); aCtr(p, v[2], 544.3, 796.7, yn - 3); aCtr(p, v[3], 128.2, 274.1, ya - 3); aCtr(p, v[4], 383.6, 529.5, ya - 3);
+  if (same && d.__firma) { const r = fitBox(d.__firma.w, d.__firma.h, 610, ya - 28, 184, 25); p.image('firma', ...r); }
+}
 const eRel = (p, P) => p.wrap(up((P.rel || '').trim()), 748 * K, VALSZ);
 function pageE(p, d, P, i) {
   const sg = d.__entF && d.__entF[i] || [null, null];
@@ -638,7 +643,7 @@ function pageE(p, d, P, i) {
   aMk(p, 352, 292.9, yes(P.doc, 'Credencial INE'), 15.8, 13.8); aMk(p, 447.7, 292.9, yes(P.doc, 'Licencia'), 17.7, 13.8); aMk(p, 560.1, 292.9, yes(P.doc, 'Pasaporte'), 15.8, 13.8); aMk(p, 764.2, 292.9, yes(P.doc, 'No'), 15.8, 13.8);
   if (P.doc === 'Otro') aCtr(p, P.doc_otro, 638, 717.9, 302.7);
   aCells(p, aPairs(A_ID), up(P.noid).replace(/\s/g, ''), 319.5, 13.8);
-  aWhite(p, 142, 337.5, 170, 18); const tl = (P.tel || '').replace(/\D/g, ''), eL = aE(144, 3), eT = aE(199.3, 10);
+  aWhite(p, 142, 337.5, 170, 18); const tl = (P.tel || '').replace(/[^\d+]/g, ''), eL = aE(144, 3), eT = aE(199.3, 10);
   aBox(p, eL, 339.2, 14.8); aBox(p, eT, 339.2, 14.8); aCells(p, aPairs(eL), tl.slice(0, 3), 339.2, 14.8); aCells(p, aPairs(eT), tl.slice(3, 13), 339.2, 14.8);
   if (P.mail) p.text(P.mail, (465.4 + 796.7) / 2, 350, { size: VALSZ, font: 'R', align: 'c', color: INK });
   aCtr(p, P.d_calle, 175.5, 796.8, 393.4); aCtr(p, P.d_next, 128.2, 242.6, 417.1); aCtr(p, P.d_nint, 415.2, 513.8, 417.1); aCtr(p, P.d_cp, 685.3, 796.7, 417.1);
@@ -646,7 +651,7 @@ function pageE(p, d, P, i) {
   const ls = eRel(p, P); ls.slice(0, E_LINES).forEach((l, k) => { if (l) p.text(l, 50, E_ROWS[k] - 3, { size: VALSZ, color: INK }); });
   if (ls.length && ls.length < E_LINES) p.line(48.3, E_ROWS[E_LINES - 1], 796.8, E_ROWS[ls.length - 1] + 3, { lw: 0.8 });
   if (sg[0]) { p.addRaw('firmaE' + i, sg[0].rgb, sg[0].alpha, sg[0].w, sg[0].h); const r = fitBox(sg[0].w, sg[0].h, 308, 868, 250, 26); p.image('firmaE' + i, ...r); }
-  p.newPage(); anxStatic(p, ANXA[13]);
+  p.newPage(); anxStatic(p, ANXA[13]); respRow(p, d, P, 396.4, 430.9);
   aMk(p, 336.3, 54.2, yes(P.tr, 'Sí'), 15.7, 13.8); aMk(p, 447.7, 54.2, yes(P.tr, 'No'), 17.7, 13.8);
   if (P.tr === 'Sí') { aMk(p, 336.3, 74.9, yes(P.tras, 'Fiscalía/Agencia'), 15.7, 13.8); aMk(p, 447.7, 74.9, yes(P.tras, 'Hospital'), 17.7, 13.8); aMk(p, 623.2, 74.9, yes(P.tras, 'Otra dependencia'), 14.8, 13.8); if (P.tras === 'Otra dependencia') aCtr(p, P.tras_c, 96.6, 796.7, 107.4); }
   if (sg[1] && P.cal === 'Víctima u ofendido') { p.addRaw('firmaEV' + i, sg[1].rgb, sg[1].alpha, sg[1].w, sg[1].h); const r = fitBox(sg[1].w, sg[1].h, 292, 314, 250, 26); p.image('firmaEV' + i, ...r); }
@@ -657,11 +662,11 @@ const B_EX = [542.4, 568, 593.6, 619.3, 644.9, 670.6, 696.2, 721.8];
 const anxFuerza = d => { const q = parseInt(d.anxB, 10) || 0, m = d.mB; const n = (m === 'X' || (!m && q)) ? Math.min(q, 20) : 0; const L = d.fza || []; return Array.from({ length: n }, (_, i) => L[i] || {}); };
 const bExplain = (p, t) => { const s = up((t || '').replace(/\s+/g, ' ').trim()); if (!s) return []; const f = p.wrap(s, 684 * K, VALSZ)[0] || ''; const rest = s.slice(f.length).trim(); return [f].concat(rest ? p.wrap(rest, 748 * K, VALSZ) : []); };
 function pageB(p, d, P) {
-  p.newPage(); anxStatic(p, ANXA[8]);
+  p.newPage(); anxStatic(p, ANXA[8]); respRow(p, d, P, 785.9, 820.4);
   [['la', 131.2, 159.8, [194.3, 210, 225.8, 241.6]], ['lp', 131.2, 288.9, [320.5, 336.3, 352, 367.8]], ['fa', 150.9, 159.8, [194.3, 210, 225.8, 241.6]], ['fp', 150.9, 288.9, [320.5, 336.3, 352, 367.8]]].forEach(([k, y, bx, ed]) => {
     const m = P[k + 'm'], v = (P[k] || '').replace(/\D/g, '');
-    if (m === '/') aMk(p, bx, y, '/', ed[ed.length - 1] - bx, 13.8);
-    else if (m === 'X') { aMk(p, bx, y, 'X', 15.7, 13.8); if (v) aCells(p, aPairs(ed), v.padStart(3, '0'), y, 13.8); } });
+    if (m !== 'X') aMk(p, bx, y, '/', ed[ed.length - 1] - bx, 13.8);
+    else { aMk(p, bx, y, 'X', 15.7, 13.8); if (v) aCells(p, aPairs(ed), v.padStart(3, '0'), y, 13.8); } });
   aMk(p, 732.7, 111.4, P.rf, 15.8, 13.8); aMk(p, 732.7, 131.2, P.ai, 15.8, 13.8); aMk(p, 732.7, 150.9, P.af, 15.8, 13.8);
   p.wrap(up(P.cond || ''), 748 * K, VALSZ).slice(0, 12).forEach((l, k) => p.text(l, 50, B_ROWS[k] - 3, { size: VALSZ, color: INK }));
   aMk(p, 320.5, 508.8, yes(P.asi, 'Sí'), 15.8, 13.8); aMk(p, 447.7, 508.8, yes(P.asi, 'No'), 17.7, 13.8);
@@ -785,13 +790,13 @@ const DEF = {
   titulo: '', r_edo: '19', r_inst: 'PE', r_gob: '02', r_mpio: '039', r_dd: '', r_mm: '', r_aaaa: '', r_hh: '', r_mi: '', folio: '', fecha1: '', hora1: '',
   anxA: '', anxB: '', anxC: '', anxD: '', anxE: '', anxF: '', anxG: '', noanx: false, doc: '', dfoto: false, dvid: false, daud: false, dcert: false, dotra: '',
   ap1: '', ap2: '', nom: '', ads: 'Fuerza Civil', car: 'Policía', firma: true, f1: '', f2: '', f3: '', f4: '', f5: '', f6: '',
-  r1: '', r2: '', r3: '', inst: 'Policía Estatal', instd: 'Fuerza Civil', cargo2: 'Policía', unidad: '', mas: '', cuan: '',
+  r1: '', r2: '', r3: '', r_man: false, unidad_m: '', inst: 'Policía Estatal', instd: 'Fuerza Civil', cargo2: 'Policía', unidad: '', mas: '', cuan: '',
   como: '', n911: '', fc: '', hc: '', fa: '', ha: '',
   calle: '', next: '', nint: '', cp: '', col: '', mun: '', ent: '', refs: '', lat: '', lon: '', lugar: '', lref: '',
   i1: '', i2: '', i3: '', i4: '', riesgo: '', esp: '', narr: '', narrSize: '7.8',
 };
 /* Siempre iguales por ahora: EDO, INST, GOB, MPIO y los datos del primer respondiente (la firma va aparte, en su propio almacenamiento) */
-const KEEP = ['r_edo', 'r_inst', 'r_gob', 'r_mpio', 'ap1', 'ap2', 'nom', 'ads', 'car', 'r1', 'r2', 'r3', 'inst', 'instd', 'cargo2', 'firma'];
+const KEEP = ['r_edo', 'r_inst', 'r_gob', 'r_mpio', 'ap1', 'ap2', 'nom', 'ads', 'car', 'r1', 'r2', 'r3', 'r_man', 'inst', 'instd', 'cargo2', 'firma'];
 
 const T = (id, l, o = {}) => ({ id, l, ...o });
 const YN = ['Sí', 'No'];
@@ -825,11 +830,11 @@ const SECTIONS = [
     T('f4', 'Fiscalía/Autoridad', { cap: 1 }), T('f5', 'Adscripción', { cap: 1 }), T('f6', 'Cargo', { cap: 1 })] },
   { t: 'Sección 2. Primer respondiente', f: [
     { g: 'Apartado 2.1 Datos de identificación' },
-    T('r1', 'Primer apellido', { cap: 1, h: 'Si lo dejas vacío usa los de quien realiza la puesta a disposición.' }), T('r2', 'Segundo apellido', { cap: 1 }), T('r3', 'Nombre(s)', { cap: 1 }),
+    T('r1', 'Primer apellido', { cap: 1, h: 'Se llenan solos con los de quien realiza la puesta a disposición; si es otra persona, cámbialos.' }), T('r2', 'Segundo apellido', { cap: 1 }), T('r3', 'Nombre(s)', { cap: 1 }),
     T('inst', 'Institución a la que pertenece', { k: 'select', o: INST }),
     T('instd', 'Entidad federativa o municipio de adscripción', { cap: 1 }),
     T('cargo2', '¿Cuál es su grado o cargo?', { cap: 1 }),
-    T('unidad', '¿En qué unidad arribó al lugar de la intervención?', { cap: 1, h: 'Vacío = se marca "No aplica".' }),
+    T('unidad', '¿En qué unidad arribó al lugar de la intervención?', { cap: 1 }),
     T('mas', '¿Arribó más de un elemento al lugar de la intervención?', { k: 'select', o: YN, half: 1 }), T('cuan', '¿Cuántos?', { num: 1, half: 1, max: 3 })] },
   { t: 'Sección 3. Conocimiento del hecho y seguimiento de la actuación de la autoridad', f: [
     { g: 'Apartado 3.1 Conocimiento del hecho por el primer respondiente' },
@@ -868,6 +873,8 @@ try {
     if (rf.length === 21 && !('r_edo' in s)) Object.assign(V, { r_edo: rf.slice(0, 2), r_inst: rf.slice(2, 4), r_gob: rf.slice(4, 6), r_mpio: rf.slice(6, 9), r_dd: rf.slice(9, 11), r_mm: rf.slice(11, 13), r_aaaa: rf.slice(13, 17), r_hh: rf.slice(17, 19), r_mi: rf.slice(19, 21) });
   }
 } catch (e) {}
+/* 2.1 se llena solo con los datos de quien realiza la puesta a disposición, mientras no se cambie a mano */
+if (!V.r_man && !V.r1 && !V.r2 && !V.r3) { V.r1 = V.ap1 || ''; V.r2 = V.ap2 || ''; V.r3 = V.nom || ''; }
 let saveTimer = 0;
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -894,7 +901,12 @@ function field(o) {
   if (o.num) { inp.inputMode = 'numeric'; inp.pattern = '[0-9]*'; } if (o.dec) inp.inputMode = 'decimal';
   if (o.k === 'check') { inp.checked = !!V[o.id]; inp.addEventListener('change', () => { V[o.id] = inp.checked; persist(); }); w.append(inp, el('span', '', o.l)); return w; }
   inp.value = V[o.id] ?? '';
-  inp.addEventListener('input', () => { V[o.id] = inp.value; persist(); if (o.file) updFile(); });
+  inp.addEventListener('input', () => {
+    V[o.id] = inp.value; persist(); if (o.file) updFile();
+    const SY = { ap1: 'r1', ap2: 'r2', nom: 'r3' };
+    if (SY[o.id] && !V.r_man) { V[SY[o.id]] = inp.value; const t = document.getElementById('f-' + SY[o.id]); if (t) t.value = inp.value; }
+    if (/^r[123]$/.test(o.id)) V.r_man = !!(V.r1 || V.r2 || V.r3);
+  });
   w.append(el('span', 'lab', o.l));
   if (o.now) {
     const row = el('div', 'row'); row.append(inp);
@@ -1095,6 +1107,13 @@ function markBox(get, set, onch, items = XS) {
   b.addEventListener('click', e => { e.stopPropagation(); openPop(b, items, get(), v => { set(v); persist(); draw(); if (onch) onch(v); }); });
   b._draw = draw; draw(); return b;
 }
+/* casilla de un toque: 'xz' = X ↔ en blanco; 'xs' = X ↔ tachada con "/" (tachada por omisión) */
+function tglBox(get, set, onch, mode, label) {
+  const b = el('button', 'xb'); b.type = 'button'; b.setAttribute('role', 'checkbox'); if (label) b.setAttribute('aria-label', label);
+  const draw = () => { const v = get(); const on = v === 'X'; b.textContent = on ? 'X' : ''; b.classList.toggle('zero', !on && mode === 'xs'); b.setAttribute('aria-checked', on); };
+  b.addEventListener('click', e => { e.stopPropagation(); const nv = get() === 'X' ? (mode === 'xs' ? '/' : '') : 'X'; set(nv); persist(); draw(); if (onch) onch(nv); });
+  b._draw = draw; draw(); return b;
+}
 const vmark = id => () => V[id] === true ? 'X' : (V[id] || '');
 const smark = id => v => { V[id] = v; };
 /* casillas excluyentes (Sí/No): tocar una pone la X y quita la otra */
@@ -1116,7 +1135,7 @@ const fx = (id, l, o = {}) => field({ id, l, ...o });
 
 /* n casillas de un dígito, teclado numérico, avanza sola. groups/names: separa en grupos con su nombre abajo (DD MM AAAA) */
 function digitsEl(n, init, onch, pad, groups, names, alnum) {
-  const RX = alnum ? /[^0-9A-ZÑ]/g : /\D/g, nrm = s => alnum ? s.toUpperCase() : s;
+  const TEL = alnum === 'tel'; const RX = TEL ? /[^0-9+]/g : alnum ? /[^0-9A-ZÑ]/g : /\D/g, nrm = s => alnum && !TEL ? s.toUpperCase() : s;
   const w = el('div', 'digs'); const ins = [];
   const get = () => ins.map(x => x.value).join('');
   const put = s => ins.forEach((x, i) => x.value = s[i] || '');
@@ -1126,7 +1145,7 @@ function digitsEl(n, init, onch, pad, groups, names, alnum) {
   for (let i = 0; i < n; i++) {
     if (left === 0) { gi++; left = gs[gi]; cur = newG(); }
     left--;
-    const x = el('input', 'dig'); x.inputMode = alnum ? 'text' : 'numeric'; if (alnum) x.setAttribute('autocapitalize', 'characters'); x.autocomplete = 'off'; x.setAttribute('aria-label', 'dígito ' + (i + 1)); x.value = init[i] || '';
+    const x = el('input', 'dig'); x.inputMode = TEL ? 'tel' : alnum ? 'text' : 'numeric'; if (alnum && !TEL) x.setAttribute('autocapitalize', 'characters'); x.autocomplete = 'off'; x.setAttribute('aria-label', 'dígito ' + (i + 1)); x.value = init[i] || '';
     x.addEventListener('focus', () => x.select());
     x.addEventListener('input', () => {
       const v = nrm(x.value).replace(RX, ''); if (v.length > 1) { for (let k = 0; k < v.length && i + k < n; k++) ins[i + k].value = v[k]; ins[Math.min(n - 1, i + v.length - 1)].focus(); } else x.value = v;
@@ -1158,9 +1177,9 @@ function riesgoBlock(o) {
   const redraw = () => bx.forEach(b => b._draw());
   OPT.forEach(op => {
     const c = el('div', 'rcol'); c.append(el('span', '', op));
-    const get = () => V.riesgo === op ? 'X' : (V['rz_' + op] || '');
-    const set = v => { if (v === 'X') V.riesgo = op; else { if (V.riesgo === op) V.riesgo = ''; } V['rz_' + op] = v === '/' ? '/' : ''; };
-    const b = markBox(get, set, () => { redraw(); apply(); }); bx.push(b); c.append(b); row.append(c);
+    const get = () => V.riesgo === op ? 'X' : '';
+    const set = v => { if (v === 'X') V.riesgo = op; else if (V.riesgo === op) V.riesgo = ''; };
+    const b = tglBox(get, set, () => { redraw(); apply(); }, 'xz', op); bx.push(b); c.append(b); row.append(c);
   });
   const esp = el('div', 'fld'); const ei = el('input', 'cap'); ei.id = 'f-esp'; ei.value = V.esp || ''; ei.addEventListener('input', () => { V.esp = ei.value; persist(); });
   esp.append(el('span', 'lab', 'Especifique'), ei);
@@ -1177,12 +1196,12 @@ function coordBlock(o) {
   return w;
 }
 function anxRow(K, name, hint, o = {}) {
-  const id = o.id || 'anx' + K, mk = o.mk || 'm' + K; if (!V[mk] && V[id]) V[mk] = 'X';
+  const id = o.id || 'anx' + K, mk = o.mk || 'm' + K; if (!V[mk] || V[mk] === true) V[mk] = (V[mk] === true || V[id]) ? 'X' : '/';
   const w = el('div', 'anxrow'); w.append(el('span', 'anxn', o.label || `${K}) ${name}`));
   const r = el('div', 'anxin'); let dg;
   const apply = () => { const x = V[mk] === 'X'; dg.dis(!x); r.classList.toggle('slash', V[mk] === '/'); };
   dg = digitsEl(3, V[id] || '', v => { V[id] = v; persist(); if (id === 'anxA') renderA(); if (id === 'anxE') renderE(); if (id === 'anxB') renderB(); }, true);
-  r.append(markBox(vmark(mk), smark(mk), v => { if (v !== 'X') { V[id] = ''; dg.put(''); } apply(); if (id === 'anxA') renderA(); if (id === 'anxE') renderE(); if (id === 'anxB') renderB(); if (v === 'X') dg.first(); }), dg.el);
+  r.append(tglBox(vmark(mk), smark(mk), v => { if (v !== 'X') { V[id] = ''; dg.put(''); } apply(); if (id === 'anxA') renderA(); if (id === 'anxE') renderE(); if (id === 'anxB') renderB(); if (v === 'X') dg.first(); }, 'xs', name || 'Otros'), dg.el);
   apply(); w.append(r); if (hint) w.append(el('span', 'hint', hint)); return w;
 }
 function condBox(id, label, mkId, showOn, ph) { // casilla + cuadro de texto que aparece solo con la opción indicada
@@ -1230,14 +1249,15 @@ IPHUI['Sección 1. Puesta a disposición'] = body => {
 IPHUI['Sección 2. Primer respondiente'] = body => {
   body.append(apt('Apartado 2.1 Datos de identificación'),
     grid('three', fx('r1', 'Primer apellido', { cap: 1 }), fx('r2', 'Segundo apellido', { cap: 1 }), fx('r3', 'Nombre(s)', { cap: 1 })),
-    el('span', 'hint', 'Si lo dejas vacío usa los de quien realiza la puesta a disposición.'));
+    el('span', 'hint', 'Se llenan solos con los de quien realiza la puesta a disposición; si es otra persona, cámbialos.'));
   body.append(fx('inst', 'Institución a la que pertenece', { k: 'select', o: INST }));
   body.append(grid('two', fx('instd', 'Entidad federativa o municipio de adscripción', { cap: 1 }), fx('cargo2', '¿Cuál es su grado o cargo?', { cap: 1 })));
   /* unidad: Sí abre el cuadro para escribir; X = No aplica */
-  const u = condBox('unidad', '', 'unidad_m', 'Sí', 'Unidad (escribe aquí)');
-  const ur = el('div', 'ynrow'); ur.append(el('span', 'lab', '¿En qué unidad arribó al lugar de la intervención?'),
-    markBox(vmark('unidad_m'), smark('unidad_m'), () => { u.apply(); if (V.unidad_m === 'Sí') u.inp.focus(); }, [['Sí', 'Sí'], ['X', 'X', 'X: No aplica']]));
-  u.w.append(u.inp); u.apply(); body.append(ur, u.w, el('span', 'hint', 'Sí = escribir la unidad. X = No aplica.'));
+  if (V.unidad_m !== 'X') V.unidad_m = '';
+  const u = condBox('unidad', '', 'unidad_m', '', 'Unidad (escribe aquí)');
+  const ur = el('div', 'ynrow'); ur.append(el('span', 'lab', '¿En qué unidad arribó al lugar de la intervención?'), el('span', 'lab', 'No aplica'),
+    tglBox(vmark('unidad_m'), smark('unidad_m'), () => { u.apply(); if (!V.unidad_m) u.inp.focus(); }, 'xz', 'No aplica'));
+  u.w.append(u.inp); u.apply(); body.append(ur, u.w);
   const cu = digitsEl(3, V.cuan || '', v => { V.cuan = v; persist(); }, true);
   const cw = el('div', 'ynrow'); cw.append(el('span', 'lab', '¿Cuántos? (001, 002…)'), cu.el);
   body.append(yn('mas', '¿Arribó más de un elemento al lugar de la intervención?'), cw);
@@ -1290,18 +1310,19 @@ function personaForm(P, i) {
   b.append(apt('Apartado A.1 Fecha y hora de la detención'), grid('two top', h.d('fecha', 'Fecha', true), h.h('hora', 'Hora (24 horas)')));
   b.append(apt('Apartado A.2 Datos generales de la persona detenida'), grid('three nm', h.t('ap1', 'Primer apellido'), h.t('ap2', 'Segundo apellido'), h.t('nom', 'Nombre(s)')));
   const apodo = h.t('apodo', 'Apodo o alias'); const ap = el('div', 'cond'); ap.append(apodo); const upd = () => { apodo.hidden = P.apodo_na === 'X'; if (apodo.hidden) { P.apodo = ''; apodo.querySelector('input').value = ''; } };
-  const apm = el('div', 'ynrow'); apm.append(el('span', 'lab', 'Apodo o alias: No aplica (X = no aplica; en blanco = escribir el apodo)'), markBox(() => P.apodo_na || '', v => { P.apodo_na = v; }, upd, [['X', 'X', 'No aplica']])); b.append(apm, ap); upd();
+  const apm = el('div', 'ynrow'); apm.append(el('span', 'lab', 'Apodo o alias: No aplica'), tglBox(() => P.apodo_na || '', v => { P.apodo_na = v; }, upd, 'xz', 'No aplica')); b.append(apm, ap); upd();
   const cual = cond(h.t('nac_cual', '¿Cuál?'), P.nac === 'Extranjera'); b.append(h.ch('nac', 'Nacionalidad', ['Mexicana', 'Extranjera'], v => { cual.hidden = v !== 'Extranjera'; }), cual);
   b.append(h.ch('sexo', 'Sexo', ['Mujer', 'Hombre']), grid('two top', h.d('fnac', 'Fecha de nacimiento'), h.n('edad', 'Edad', 2)));
   const otro = cond(h.t('doc_otro', 'Otro: (¿cuál documento?)'), P.doc === 'Otro');
-  b.append(h.ch('doc', '¿Se identificó con algún documento?', ['Credencial INE', 'Licencia', 'Pasaporte', 'Otro', 'No'], v => { otro.hidden = v !== 'Otro'; }), otro, h.t('noid', 'No. de identificación', { max: 23 }));
+  const nid = h.t('noid', 'No. de identificación', { max: 23 }); nid.hidden = P.doc === 'No';
+  b.append(h.ch('doc', '¿Se identificó con algún documento?', ['Credencial INE', 'Licencia', 'Pasaporte', 'Otro', 'No'], v => { otro.hidden = v !== 'Otro'; nid.hidden = v === 'No'; if (v === 'No') { P.noid = ''; nid.querySelector('input').value = ''; } }), otro, nid);
   b.append(el('div', 'iband', 'Domicilio de la persona detenida'), ...addrBlock(h, 'd_'));
   b.append(h.a('desc', 'Describa brevemente a la persona detenida, incluyendo tipo de vestimenta y rasgos visibles (barba, tatuajes, cicatrices, lunares, bigote, etcétera).', 5, 764, 8));
   b.append(h.yn('les', '¿La persona detenida presenta lesiones visibles?'));
   [['pad', '¿Manifiesta tener algún padecimiento?'], ['vul', '¿La persona detenida se identificó como miembro de algún grupo vulnerable?'], ['del', '¿La persona detenida se identificó como integrante de algún grupo delictivo?']].forEach(([k, l]) => {
     const c = cond(h.t(k + '_c', '¿Cuál?'), P[k] === 'Sí'); b.append(h.yn(k, l, v => { c.hidden = v !== 'Sí'; }), c); });
   b.append(apt('Apartado A.3 Datos del familiar o persona de confianza señalado por la persona detenida'), grid('three nm', h.t('f_ap1', 'Primer apellido'), h.t('f_ap2', 'Segundo apellido'), h.t('f_nom', 'Nombre(s)')));
-  const tel = h.n('tel', 'No. telefónico', 13, 'tel', [3, 10], ['LADA', 'TELÉFONO (10 dígitos)']); const tw = el('div', 'cond'); tw.append(tel); const updT = () => { tw.hidden = P.tel_np === 'X'; if (tw.hidden) { P.tel = ''; } };
+  const tel = h.n('tel', 'No. telefónico', 13, 'tel', [3, 10], ['LADA (o +52)', 'TELÉFONO (10 dígitos)'], 'tel'); const tw = el('div', 'cond'); tw.append(tel); const updT = () => { tw.hidden = P.tel_np === 'X'; if (tw.hidden) { P.tel = ''; } };
   const tm = el('div', 'ynrow'); tm.append(el('span', 'lab', 'No proporcionado'), (() => { const x = el('button', 'xb'); x.type = 'button'; x.setAttribute('role', 'checkbox'); x.setAttribute('aria-label', 'No proporcionado'); const dr = () => { x.textContent = P.tel_np === 'X' ? 'X' : ''; }; x.addEventListener('click', () => { P.tel_np = P.tel_np === 'X' ? '' : 'X'; persist(); dr(); updT(); }); dr(); return x; })()); b.append(tw, tm); updT();
   b.append(apt('Apartado A.4 Constancia de lectura de derechos de la persona detenida'), h.yn('der', '¿Le informó sus derechos a la persona detenida?'), detSig(P));
   b.append(apt('Apartado A.5 Inspección a la persona detenida'), h.yn('obj', 'Al realizar la inspección, ¿encontró algún objeto relacionado con los hechos? (Sí: llene el Anexo D)'));
@@ -1316,7 +1337,7 @@ function personaForm(P, i) {
   const tc = cond(h.t('tras_c', '¿Cuál?'), P.tras === 'Otra dependencia');
   b.append(apt('Apartado A.7 Datos del lugar del traslado de la persona detenida'), h.ch('tras', 'Lugar de traslado', ['Fiscalía/Agencia', 'Hospital', 'Otra dependencia'], v => { tc.hidden = v !== 'Otra dependencia'; }), tc,
     el('div', 'iband', 'Observaciones relacionadas con la detención'), h.a('obs', 'Describa brevemente la ruta y el medio de traslado desde el lugar de la detención hasta la puesta a disposición, así como la razón de posibles demoras. Incluya cualquier otra observación que considere relevante.', 5, 744, 5));
-  b.append(apt('Apartado A.8 Datos del primer respondiente que realizó la detención'), el('span', 'hint', 'Se llena solo con tus datos y tu firma de la Sección 1.'));
+  b.append(apt('Apartado A.8 Datos del primer respondiente que realizó la detención'), el('span', 'hint', 'Salen solos los datos de la Sección 2; si la detención la hizo otra persona, cámbialos.'), respBlock(P, d));
   return d;
 }
 /* firma de la persona detenida: se dibuja en este teléfono, solo para esta persona y no entra a las firmas guardadas */
@@ -1350,6 +1371,15 @@ function anexoACard() {
   cardA = el('details', 'card'); const sm = el('summary'); sm.append(el('span', 'st', 'Anexo A. Detención(es)')); cardA.append(sm, el('div', 'body')); renderA(); return cardA;
 }
 
+/* apellidos, nombre, adscripción y cargo del primer respondiente: se llenan solos y se pueden cambiar */
+function respBlock(P, host) {
+  const K = ['q1', 'q2', 'q3', 'qa', 'qc'], L = ['Primer apellido', 'Segundo apellido', 'Nombre(s)', 'Adscripción', 'Cargo/grado'];
+  const defs = () => [V.r1 || V.ap1, V.r2 || V.ap2, V.r3 || V.nom, V.ads, V.cargo2 || V.car].map(x => x || '');
+  const ins = K.map((k, i) => { const f = el('label', 'fld'); f.append(el('span', 'lab', L[i])); const x = el('input', 'cap'); x.addEventListener('input', () => { P.qman = true; K.forEach((kk, j) => { P[kk] = ins[j].x.value; }); persist(); }); f.append(x); return { f, x }; });
+  const fill = () => { if (!P.qman) { const dv = defs(); K.forEach((k, i) => { P[k] = dv[i]; }); } ins.forEach(({ x }, i) => { x.value = P[K[i]] || ''; }); };
+  fill(); host.addEventListener('toggle', fill);
+  const w = el('div', 'cond'); w.append(grid('three nm', ins[0].f, ins[1].f, ins[2].f), grid('two', ins[3].f, ins[4].f)); return w;
+}
 /* ---------- Anexo E. Entrevistas: una ficha por persona entrevistada (según la cantidad de la Sección 1) ---------- */
 let cardE = null;
 const E_LINES = 12, E_W = 748;
@@ -1366,8 +1396,9 @@ function personaFormE(P, i) {
   const cual = cond(h.t('nac_cual', '¿Cuál?'), P.nac === 'Extranjera'); b.append(h.ch('nac', 'Nacionalidad', ['Mexicana', 'Extranjera'], v => { cual.hidden = v !== 'Extranjera'; }), cual);
   b.append(h.ch('sexo', 'Sexo', ['Mujer', 'Hombre']), grid('two top', h.d('fnac', 'Fecha de nacimiento'), h.n('edad', 'Edad', 2)));
   const otro = cond(h.t('doc_otro', 'Otro: (¿cuál documento?)'), P.doc === 'Otro');
-  b.append(h.ch('doc', '¿Se identificó con algún documento?', ['Credencial INE', 'Licencia', 'Pasaporte', 'Otro', 'No'], v => { otro.hidden = v !== 'Otro'; }), otro, h.t('noid', 'No. de identificación', { max: 24 }));
-  b.append(h.n('tel', 'No. telefónico', 13, 'tel', [3, 10], ['LADA', 'TELÉFONO (10 dígitos)']), h.t('mail', 'Correo electrónico', { cap: 0 }));
+  const nid = h.t('noid', 'No. de identificación', { max: 24 }); nid.hidden = P.doc === 'No';
+  b.append(h.ch('doc', '¿Se identificó con algún documento?', ['Credencial INE', 'Licencia', 'Pasaporte', 'Otro', 'No'], v => { otro.hidden = v !== 'Otro'; nid.hidden = v === 'No'; if (v === 'No') { P.noid = ''; nid.querySelector('input').value = ''; } }), otro, nid);
+  b.append(h.n('tel', 'No. telefónico', 13, 'tel', [3, 10], ['LADA (o +52)', 'TELÉFONO (10 dígitos)'], 'tel'), h.t('mail', 'Correo electrónico', { cap: 0 }));
   b.append(el('div', 'iband', 'Domicilio de la persona entrevistada'), ...addrBlock(h, 'd_'));
   /* E.3 relato: 12 renglones en la hoja; lo que sobra pasa solo al Anexo G (Entrevista) */
   b.append(apt('Apartado E.3 Relato de la entrevista'), el('span', 'hint', 'Comunique al entrevistado la facultad de abstención que le otorga el artículo 361 del Código Nacional de Procedimientos Penales'));
@@ -1384,7 +1415,7 @@ function personaFormE(P, i) {
     const x = el('button', 'xb'); x.type = 'button'; x.setAttribute('role', 'checkbox'); x.textContent = same ? 'X' : ''; x.addEventListener('click', () => { P.mismaV = same ? 'No' : 'Sí'; persist(); drawV(); }); r.append(x); vict.append(r);
     if (!same) vict.append(detSig(P, 'firmaV', 'Firma/Huella de la víctima u ofendido')); else vict.append(el('span', 'hint', 'Se usará la misma firma de E.3 en la línea de E.5. Quita la X si quieres firmar aparte.')); };
   updV = drawV; drawV();
-  b.append(apt('Apartado E.6 Datos del primer respondiente que realizó la entrevista'), el('span', 'hint', 'Solo si es diferente a quien firmó la puesta a disposición: se deja en blanco.'));
+  b.append(apt('Apartado E.6 Datos del primer respondiente que realizó la entrevista'), el('span', 'hint', 'Salen solos los datos de la Sección 2; si la entrevista la hizo otra persona, cámbialos.'), respBlock(P, d));
   return d;
 }
 function renderE(force) {
@@ -1407,15 +1438,15 @@ function formB(P, i, n) {
   const b = el('div', 'body'); const h = pD(P); d.append(b);
   b.append(apt('Apartado B.1 Niveles del uso de la fuerza'), el('span', 'hint', 'Indique cuántos:'));
   const cnt = (k, l) => { const w = el('div', 'fld'); w.append(el('span', 'lab', l)); const r = el('div', 'ynrow'); const dg = h.n(k, '', 3); dg.hidden = P[k + 'm'] !== 'X';
-    r.append(markBox(() => P[k + 'm'] || '', v => { P[k + 'm'] = v; if (v !== 'X') P[k] = ''; }, v => { dg.hidden = v !== 'X'; if (v !== 'X') dg.querySelectorAll('input').forEach(i => { i.value = ''; }); }), dg); w.append(r); return w; };
-  b.append(el('div', 'hint', 'X = hubo (y escribe cuántos: 001, 002…). / = se tacha (no hubo).'));
+    r.append(tglBox(() => P[k + 'm'] || '', v => { P[k + 'm'] = v; if (v !== 'X') P[k] = ''; }, v => { dg.hidden = v !== 'X'; if (v !== 'X') dg.querySelectorAll('input').forEach(i => { i.value = ''; }); }, 'xs', l), dg); w.append(r); return w; };
+  b.append(el('div', 'hint', 'Toca el cuadro: X = hubo (escribe cuántos: 001, 002…); otra vez = tachado (no hubo).'));
   b.append(grid('two', cnt('la', 'Lesionados – Autoridad'), cnt('lp', 'Lesionados – Persona')), grid('two', cnt('fa', 'Fallecidos – Autoridad'), cnt('fp', 'Fallecidos – Persona')));
   const tog = (k, l) => { const r = el('div', 'ynrow'); r.append(el('span', 'lab', l)); const x = el('button', 'xb'); x.type = 'button'; x.setAttribute('role', 'checkbox'); x.setAttribute('aria-label', l); const dr = () => { x.textContent = P[k] === 'X' ? 'X' : ''; }; x.addEventListener('click', () => { P[k] = P[k] === 'X' ? '' : 'X'; persist(); dr(); }); dr(); r.append(x); return r; };
   b.append(el('span', 'hint', 'Seleccione con una "X" según corresponda:'), tog('rf', 'Reducción física de movimientos'), tog('ai', 'Utilización de armas incapacitantes menos letales'), tog('af', 'Utilización de armas de fuego o fuerza letal'));
   b.append(h.a('cond', 'Describa las conductas (resistencia activa y de alta peligrosidad) que motivaron el uso de la fuerza:', 6, 748, 12));
   const ex = h.a('exp', 'Explique:', 5, 748, 8, measureExp); const exc = cond(ex, P.asi === 'Sí');
   b.append(h.yn('asi', '¿Brindó o solicitó asistencia médica?', v => { exc.hidden = v !== 'Sí'; }), exc);
-  b.append(apt('Apartado B.2 Datos del primer respondiente que realizó el informe del uso de la fuerza'), el('span', 'hint', 'Solo si es diferente a quien firmó la puesta a disposición: se deja en blanco.'));
+  b.append(apt('Apartado B.2 Datos del primer respondiente que realizó el informe del uso de la fuerza'), el('span', 'hint', 'Salen solos los datos de la Sección 2; si lo hizo otra persona, cámbialos.'), respBlock(P, d));
   return d;
 }
 function renderB(force) {
