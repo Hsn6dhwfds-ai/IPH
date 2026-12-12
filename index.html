@@ -110,7 +110,7 @@ button.btn{font-family:var(--sans)}
 .igrid.anx{grid-template-columns:1fr 1fr}.igrid .fld{min-width:0}
 .cntrow{display:flex;flex-direction:column;gap:3px}.cntrow .cnt{width:72px;text-align:center;font:500 16px var(--mono);letter-spacing:.12em}
 .ynrow{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ynrow .lab{flex:1}
+.ynrow .lab{flex:1}.ynrow .lab.na{flex:0 0 auto;font-weight:600}
 .choice{display:flex;gap:10px}.choice.col{flex:1 1 100%;flex-direction:column;gap:4px}
 .copt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;min-width:0}
 .choice.col .copt{border-bottom:1px dotted var(--line);padding:2px 0}
@@ -569,7 +569,7 @@ const A_ED8 = [96.6, 112.4, 128.2, 144, 159.8, 175.5, 194.3, 210, 225.8];
 const A_FN8 = [241.6, 257.4, 273.2, 288.9, 304.7, 320.5, 336.3, 352, 367.8];
 const A_ID = [175.5, 194.3, 210, 225.8, 241.6, 257.4, 273.2, 288.9, 304.7, 320.5, 336.3, 352, 367.8, 383.6, 399.4, 415.2, 430.9, 447.7, 465.4, 481.2, 497, 512.8, 528.6, 544.3];
 const A_TEL = [144, 159.8, 175.5, 194.3, 210, 225.8, 241.6, 257.4, 273.2, 288.9, 304.7];
-function aBox(p, edges, top, h, full) { const x0 = edges[0], w = edges[edges.length - 1] - x0 + 1; if (full) { aWhite(p, x0, top, w, h); p.rect(x0, top, w, 1, { fill: [0, 0, 0], stroke: false }); } p.rect(x0, top + h - 1, w, 1, { fill: [0, 0, 0], stroke: false }); edges.forEach(x => p.rect(x, top, 1, h, { fill: [0, 0, 0], stroke: false })); }
+function aBox(p, edges, top, h, full) { const x0 = edges[0], w = edges[edges.length - 1] - x0 + 1; if (full) { p.rect(x0, top, w, 1, { fill: [0, 0, 0], stroke: false }); } p.rect(x0, top + h - 1, w, 1, { fill: [0, 0, 0], stroke: false }); edges.forEach(x => p.rect(x, top, 1, h, { fill: [0, 0, 0], stroke: false })); }
 const aWhite = (p, x, y, w, h) => p.rect(x, y, w, h, { fill: [255, 255, 255], stroke: false });
 const yes = (v, o) => v === o ? 'X' : '';
 function aAddr(p, P, k, ys) { // calle, ext, int, cp, col, mun, ent, ref
@@ -913,6 +913,7 @@ function field(o) {
     const SY = { ap1: 'r1', ap2: 'r2', nom: 'r3' };
     if (SY[o.id] && !V.r_man) { V[SY[o.id]] = inp.value; const t = document.getElementById('f-' + SY[o.id]); if (t) t.value = inp.value; }
     if (/^r[123]$/.test(o.id)) V.r_man = !!(V.r1 || V.r2 || V.r3);
+    if (/^(ap1|ap2|nom|ads|car|cargo2|r[123])$/.test(o.id) && typeof respRefresh === 'function') respRefresh();
   });
   w.append(el('span', 'lab', o.l));
   if (o.now) {
@@ -1261,7 +1262,7 @@ IPHUI['Sección 2. Primer respondiente'] = body => {
   /* unidad: Sí abre el cuadro para escribir; X = No aplica */
   if (V.unidad_m !== 'X') V.unidad_m = '';
   const u = condBox('unidad', '', 'unidad_m', '', 'Unidad (escribe aquí)');
-  const ur = el('div', 'ynrow'); ur.append(el('span', 'lab', '¿En qué unidad arribó al lugar de la intervención?'), el('span', 'lab', 'No aplica'),
+  const ur = el('div', 'ynrow'); ur.append(el('span', 'lab', '¿En qué unidad arribó al lugar de la intervención?'), el('span', 'lab na', 'No aplica'),
     tglBox(vmark('unidad_m'), smark('unidad_m'), () => { u.apply(); if (!V.unidad_m) u.inp.focus(); }, 'xz', 'No aplica'));
   u.w.append(u.inp); u.apply(); body.append(ur, u.w);
   const cu = digitsEl(3, V.cuan || '', v => { V.cuan = v; persist(); }, true);
@@ -1316,7 +1317,7 @@ function personaForm(P, i) {
   b.append(apt('Apartado A.1 Fecha y hora de la detención'), grid('two top', h.d('fecha', 'Fecha', true), h.h('hora', 'Hora (24 horas)')));
   b.append(apt('Apartado A.2 Datos generales de la persona detenida'), grid('three nm', h.t('ap1', 'Primer apellido'), h.t('ap2', 'Segundo apellido'), h.t('nom', 'Nombre(s)')));
   const apodo = h.t('apodo', 'Apodo o alias'); const ap = el('div', 'cond'); ap.append(apodo); const upd = () => { apodo.hidden = P.apodo_na === 'X'; if (apodo.hidden) { P.apodo = ''; apodo.querySelector('input').value = ''; } };
-  const apm = el('div', 'ynrow'); apm.append(el('span', 'lab', 'Apodo o alias: No aplica'), tglBox(() => P.apodo_na || '', v => { P.apodo_na = v; }, upd, 'xz', 'No aplica')); b.append(apm, ap); upd();
+  const apm = el('div', 'ynrow'); apm.append(el('span', 'lab', 'Apodo o alias:'), el('span', 'lab na', 'No aplica'), tglBox(() => P.apodo_na || '', v => { P.apodo_na = v; }, upd, 'xz', 'No aplica')); b.append(apm, ap); upd();
   const cual = cond(h.t('nac_cual', '¿Cuál?'), P.nac === 'Extranjera'); b.append(h.ch('nac', 'Nacionalidad', ['Mexicana', 'Extranjera'], v => { cual.hidden = v !== 'Extranjera'; }), cual);
   b.append(h.ch('sexo', 'Sexo', ['Mujer', 'Hombre']), grid('two top', h.d('fnac', 'Fecha de nacimiento'), h.n('edad', 'Edad', 2)));
   const otro = cond(h.t('doc_otro', 'Otro: (¿cuál documento?)'), P.doc === 'Otro');
@@ -1377,13 +1378,14 @@ function anexoACard() {
   cardA = el('details', 'card'); const sm = el('summary'); sm.append(el('span', 'st', 'Anexo A. Detención(es)')); cardA.append(sm, el('div', 'body')); renderA(); return cardA;
 }
 
+const RESP = new Set(); const respRefresh = () => RESP.forEach(f => { if (!f()) RESP.delete(f); });
 /* apellidos, nombre, adscripción y cargo del primer respondiente: se llenan solos y se pueden cambiar */
 function respBlock(P, host) {
   const K = ['q1', 'q2', 'q3', 'qa', 'qc'], L = ['Primer apellido', 'Segundo apellido', 'Nombre(s)', 'Adscripción', 'Cargo/grado'];
   const defs = () => [V.r1 || V.ap1, V.r2 || V.ap2, V.r3 || V.nom, V.ads, V.cargo2 || V.car].map(x => x || '');
   const ins = K.map((k, i) => { const f = el('label', 'fld'); f.append(el('span', 'lab', L[i])); const x = el('input', 'cap'); x.addEventListener('input', () => { P.qman = true; K.forEach((kk, j) => { P[kk] = ins[j].x.value; }); persist(); }); f.append(x); return { f, x }; });
   const fill = () => { if (!P.qman) { const dv = defs(); K.forEach((k, i) => { P[k] = dv[i]; }); } ins.forEach(({ x }, i) => { x.value = P[K[i]] || ''; }); };
-  fill(); host.addEventListener('toggle', fill);
+  fill(); host.addEventListener('toggle', fill); RESP.add(() => { if (!host.isConnected) return false; fill(); return true; });
   const w = el('div', 'cond'); w.append(grid('three nm', ins[0].f, ins[1].f, ins[2].f), grid('two', ins[3].f, ins[4].f)); return w;
 }
 /* ---------- Anexo E. Entrevistas: una ficha por persona entrevistada (según la cantidad de la Sección 1) ---------- */
