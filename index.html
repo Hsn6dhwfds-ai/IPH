@@ -15,7 +15,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121411;--card:#1C1F1B;--ink:#E9ECE6;--mut:#A0A79C;--line:#3A3F35;--acc:#C8C27A;--acc-ink:#17180E;--ok:#7DD29B;--err:#FF9A8F;--bar:#1C1F1BF0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#121411;--card:#1C1F1B;--ink:#E9ECE6;--mut:#A0A79C;--line:#3A3F35;--acc:#C8C27A;--acc-ink:#17180E;--ok:#7DD29B;--err:#FF9A8F;--bar:#1C1F1BF0;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;touch-action:pan-y;overflow-x:hidden;max-width:100%}
+html{-webkit-text-size-adjust:none;text-size-adjust:none;touch-action:pan-y;overflow-x:hidden;max-width:100%}
 body{overflow-x:hidden;max-width:100%;touch-action:pan-y;background:var(--bg);color:var(--ink);font:400 14px/1.35 var(--sans);padding-block:0 112px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:640px;margin:0 auto}
 header{padding-block:16px 10px}
@@ -91,7 +91,7 @@ button.btn{font-family:var(--sans)}
 .pvtop{display:grid;grid-template-columns:auto 44px 1fr 44px 44px 44px;align-items:center;gap:6px;padding:8px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px))}
 .pvtopx{display:none}.pvt{display:flex;flex-direction:column;min-width:0}.pvt b{font-size:15px}.pvt span{font-size:12px;color:var(--mut)}
 .pvname{display:flex;align-items:center;gap:8px;padding:6px max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}.pvname input{flex:1;min-width:0;min-height:38px}.pvname .hint{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
-.pvtop .btn{min-height:42px;font-weight:600;padding:0 10px}#pvpos{font:600 14px var(--mono);text-align:center}.pvtop .btn:disabled{opacity:.35}#pv.full .pvfoot{display:none}#pvfull[aria-pressed=true]{background:var(--ink,#222);color:#fff}
+.pvtop .btn{min-height:42px;font-weight:600;padding:0 8px;font-size:14px;white-space:nowrap}#pvpos{font:600 13px var(--mono);text-align:center;white-space:nowrap;overflow:hidden}.pvtop .btn:disabled{opacity:.35}#pv.full .pvfoot{display:none}#pvfull[aria-pressed=true]{background:var(--ink,#222);color:#fff}
 .pvpages{flex:1;min-height:0;position:relative;overflow:hidden;background:#9aa095}
 .pg{display:none;position:absolute;inset:3px;align-items:center;justify-content:center}
 .pg.on{display:flex}
@@ -160,6 +160,7 @@ button.btn{font-family:var(--sans)}
 .dtrow1{display:flex;gap:6px;align-items:center}.dtrow1 input{flex:1 1 0;min-width:0}.dtrow1 .mini{flex:none;min-height:38px;padding:0 9px}
 input[type=date],input[type=time]{text-align:left;-webkit-appearance:none;appearance:none}
 .dtw input[type=date],.dtw input[type=time]{font-size:15px;padding:5px 6px}
+.t24{display:flex;align-items:center;gap:3px;min-width:0}.t24 input{width:100%;min-width:0;text-align:center;font-size:15px!important;padding:5px 2px}.t24 b{font-weight:700}.refgrid .t24 input{font-size:14px!important;padding:0 1px!important}
 .riesgo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;justify-items:center}.rcol{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;position:relative}
 #pv,.pg{touch-action:pan-x pan-y}
 .igrid.fh{grid-template-columns:1.35fr 1fr}.dtrow1 .mini{padding:0 8px;font-size:13px}.dtw input[type=date],.dtw input[type=time]{font-size:14px}
@@ -699,6 +700,7 @@ async function prepImages(doc) {
 }
 const PV_FONT = { R: '', B: 'bold ', I: 'italic ', BI: 'italic bold ' };
 const pvChar = ch => { const c = ch.codePointAt(0); return (c >= 32 && c < 256) || W1252[c] ? ch : '?'; };
+let pvM = null;
 function renderPreviewPage(doc, pi, canvas, s, imgs) {
   canvas.width = Math.round(850 * s); canvas.height = Math.round(1100 * s);
   const g = canvas.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, canvas.width, canvas.height);
@@ -718,7 +720,10 @@ function renderPreviewPage(doc, pi, canvas, s, imgs) {
       const [, str, x, y, o] = r; const size = (o.size || 8) / K * s;
       g.font = `${PV_FONT[o.font || 'R']}${size}px Helvetica, Arial, "Liberation Sans", sans-serif`; g.fillStyle = col(o.color || [0, 0, 0]);
       g.textAlign = o.align === 'c' ? 'center' : o.align === 'r' ? 'right' : 'left'; g.textBaseline = 'alphabetic';
-      g.fillText([...str].map(pvChar).join(''), x * s, y * s);
+      const txt = [...str].map(pvChar).join('');
+      /* el ancho de cada texto se ajusta al de Helvetica del PDF, para que se vea igual en cualquier celular (la fuente cambia entre Android, iPhone y PC) */
+      let k = 1; try { if (!pvM) pvM = new PDF({ R: ASSETS.wR, B: ASSETS.wB }); const want = pvM.sw(str, o.size || 8, o.font || 'R') / K * s, got = g.measureText(txt).width; if (got > 0 && want > 0 && Math.abs(want / got - 1) > 0.01) k = Math.max(0.6, Math.min(1.6, want / got)); } catch (e) {}
+      if (k === 1) g.fillText(txt, x * s, y * s); else { g.save(); g.translate(x * s, y * s); g.scale(k, 1); g.fillText(txt, 0, 0); g.restore(); }
     } else if (t === 'img') {
       const [, id, x, y, w, h] = r; if (imgs[id]) g.drawImage(imgs[id], x * s, y * s, w * s, h * s);
     }
@@ -798,7 +803,7 @@ const DEF = {
   titulo: '', r_edo: '19', r_inst: 'PE', r_gob: '02', r_mpio: '039', r_dd: '', r_mm: '', r_aaaa: '', r_hh: '', r_mi: '', folio: '', fecha1: '', hora1: '',
   anxA: '', anxB: '', anxC: '', anxD: '', anxE: '', anxF: '', anxG: '', noanx: false, doc: '', dfoto: false, dvid: false, daud: false, dcert: false, dotra: '',
   ap1: '', ap2: '', nom: '', ads: 'Fuerza Civil', car: 'Policía', firma: true, f1: '', f2: '', f3: '', f4: '', f5: '', f6: '',
-  r1: '', r2: '', r3: '', r_man: false, unidad_m: '', inst: 'Policía Estatal', instd: 'Fuerza Civil', cargo2: 'Policía', unidad: '', mas: '', cuan: '',
+  r1: '', r2: '', r3: '', r_man: false, f1_man: false, unidad_m: '', inst: 'Policía Estatal', instd: 'Fuerza Civil', cargo2: 'Policía', unidad: '', mas: '', cuan: '',
   como: '', n911: '', fc: '', hc: '', fa: '', ha: '',
   calle: '', next: '', nint: '', cp: '', col: '', mun: '', ent: '', refs: '', lat: '', lon: '', lugar: '', lref: '',
   i1: '', i2: '', i3: '', i4: '', riesgo: '', esp: '', narr: '', narrSize: '7.8',
@@ -1169,13 +1174,27 @@ function digitsEl(n, init, onch, pad, groups, names, alnum) {
 function dateBlock(o) {
   const w = el('div', 'fld dtw'); const lr = el('div', 'dlab'); lr.append(el('span', 'lab', o.l));
   const i = el('input'); i.type = 'date'; i.id = 'f-' + o.id; i.value = V[o.id] || '';
-  i.addEventListener('input', () => { V[o.id] = i.value; persist(); });
-  const b = el('button', 'mini', 'Hoy'); b.type = 'button'; b.addEventListener('click', () => { i.value = todayISO(); V[o.id] = i.value; persist(); });
+  i.addEventListener('input', () => { V[o.id] = i.value; if (o.id === 'fecha1') V.f1_man = true; persist(); });
+  const b = el('button', 'mini', 'Hoy'); b.type = 'button'; b.addEventListener('click', () => { i.value = todayISO(); V[o.id] = i.value; if (o.id === 'fecha1') V.f1_man = true; persist(); });
   lr.append(b); w.append(lr, i); return w;
+}
+/* Hora en 24 horas con dos casillas (HH : MM): no depende de la configuración de 12/24 h del celular */
+function time24(init, onch) {
+  const w = el('div', 't24'); const hh = el('input'), mm = el('input');
+  [hh, mm].forEach((x, k) => { x.type = 'text'; x.inputMode = 'numeric'; x.pattern = '[0-9]*'; x.maxLength = 2; x.autocomplete = 'off'; x.placeholder = k ? 'MM' : 'HH'; x.setAttribute('aria-label', k ? 'Minutos (00 a 59)' : 'Hora (00 a 23)'); });
+  const get = () => (hh.value && mm.value) ? hh.value.padStart(2, '0') + ':' + mm.value.padStart(2, '0') : '';
+  const fire = () => { if (onch) onch(get()); };
+  const clamp = (x, max) => { let v = x.value.replace(/\D/g, '').slice(0, 2); if (v.length === 2 && +v > max) v = String(max); x.value = v; };
+  hh.addEventListener('input', () => { clamp(hh, 23); if (hh.value.length === 2) mm.focus(); fire(); });
+  mm.addEventListener('input', () => { clamp(mm, 59); fire(); });
+  mm.addEventListener('keydown', e => { if (e.key === 'Backspace' && !mm.value) { hh.focus(); } });
+  [hh, mm].forEach(x => x.addEventListener('blur', () => { if (x.value.length === 1) x.value = '0' + x.value; fire(); }));
+  const set = v => { const m = /^(\d{2}):(\d{2})/.exec(v || ''); hh.value = m ? m[1] : ''; mm.value = m ? m[2] : ''; };
+  set(init); w.append(hh, el('b', '', ':'), mm); w._set = set; w._get = get; return w;
 }
 function timeBlock(o) {
   const w = el('div', 'fld dtw'); w.append(el('span', 'lab', o.l));
-  const i = el('input'); i.type = 'time'; i.id = 'f-' + o.id; i.value = V[o.id] || ''; i.addEventListener('input', () => { V[o.id] = i.value; persist(); });
+  const i = time24(V[o.id] || '', v => { V[o.id] = v; if (o.id === 'hora1') V.f1_man = true; persist(); }); i.id = 'f-' + o.id;
   w.append(i); return w;
 }
 /* Tipo de riesgo presentado: Sociales / Naturales / Ninguno; Especifique desaparece con Ninguno */
@@ -1292,7 +1311,7 @@ const pD = P => ({ // helpers ligados a una persona
     i.addEventListener('input', () => { const v = i.value.replace(/\s*\n+\s*/g, ' '); let vv = v; if (!MF(vv).ok) { let lo = 0, hi = vv.length; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (MF(vv.slice(0, mid)).ok) lo = mid; else hi = mid - 1; } vv = (vv.length - last.length > 1) ? vv.slice(0, lo) : last; } last = vv; if (vv !== i.value) i.value = vv; P[k] = last; persist(); upd(); }); upd(); w.append(i, ct); return w; },
   d: (k, l, hoy) => { const w = el('div', 'fld dtw'); const lr = el('div', 'dlab'); lr.append(el('span', 'lab', l)); const i = el('input'); i.type = 'date'; i.value = P[k] || ''; i.addEventListener('input', () => { P[k] = i.value; persist(); });
     if (hoy) { const b = el('button', 'mini', 'Hoy'); b.type = 'button'; b.addEventListener('click', () => { i.value = todayISO(); P[k] = i.value; persist(); }); lr.append(b); } w.append(lr, i); return w; },
-  h: (k, l) => { const w = el('div', 'fld dtw'); w.append(el('span', 'lab', l)); const i = el('input'); i.type = 'time'; i.value = P[k] || ''; i.addEventListener('input', () => { P[k] = i.value; persist(); }); w.append(i); return w; },
+  h: (k, l) => { const w = el('div', 'fld dtw'); w.append(el('span', 'lab', l)); w.append(time24(P[k] || '', v => { P[k] = v; persist(); })); return w; },
   n: (k, l, n, cls, groups, names, alnum) => { const w = el('div', 'fld'); w.append(el('span', 'lab', l)); const g = digitsEl(n, P[k] || '', v => { P[k] = v; persist(); }, false, groups, names, alnum); if (cls) g.el.classList.add(cls); w.append(g.el); return w; },
   ch: (k, l, opts, cb) => { const w = el('div', 'fld'); if (l) w.append(el('span', 'lab', l)); const c = el('div', 'choice' + (opts.length > 2 ? ' col' : '')); const bs = [];
     const draw = () => bs.forEach(([b, o]) => { b.textContent = P[k] === o ? 'X' : ''; });
@@ -1483,6 +1502,13 @@ function updRef() {
   c.textContent = n + '/21'; document.getElementById('refbox').dataset.ok = n === 21 ? '1' : '';
 }
 const todayISO = () => { const n = new Date(); return `${n.getFullYear()}-${pad2(n.getMonth() + 1)}-${pad2(n.getDate())}`; };
+/* al escribir la fecha y la hora del número de referencia, el apartado 1.1 se llena solo (mientras no se cambie a mano) */
+function syncF1() {
+  if (V.f1_man && (V.fecha1 || V.hora1)) return;
+  if (V.r_aaaa && V.r_mm && V.r_dd) { V.fecha1 = `${V.r_aaaa}-${V.r_mm}-${V.r_dd}`; const e = document.getElementById('f-fecha1'); if (e) e.value = V.fecha1; }
+  if (V.r_hh && V.r_mi) { V.hora1 = `${V.r_hh}:${V.r_mi}`; const e = document.getElementById('f-hora1'); if (e && e._set) e._set(V.hora1); }
+  persist();
+}
 function refBlock() {
   const b = el('div', 'refbox'); b.id = 'refbox';
   const top = el('div', 'reftop'); top.append(el('span', 'lab', 'Número de referencia'), el('span', 'refcount', '')); top.lastChild.id = 'refcount';
@@ -1498,10 +1524,10 @@ function refBlock() {
   });
   /* fecha y hora: una casilla cada una; al tocarla se abre el calendario / el selector de hora */
   const di = el('input'); di.type = 'date'; di.id = 'f-r_fecha'; di.style.gridColumn = 'span 7'; di.setAttribute('aria-label', 'Número de referencia · fecha (DD MM AAAA)');
-  const ti = el('input'); ti.type = 'time'; ti.id = 'f-r_hora'; ti.style.gridColumn = 'span 5'; ti.setAttribute('aria-label', 'Número de referencia · hora (HH MM)');
-  const loadD = () => { di.value = (V.r_aaaa && V.r_mm && V.r_dd) ? `${V.r_aaaa}-${V.r_mm}-${V.r_dd}` : ''; ti.value = (V.r_hh && V.r_mi) ? `${V.r_hh}:${V.r_mi}` : ''; };
-  const saveD = () => { const f = di.value || '', h = ti.value || ''; V.r_dd = f ? f.slice(8, 10) : ''; V.r_mm = f ? f.slice(5, 7) : ''; V.r_aaaa = f ? f.slice(0, 4) : ''; V.r_hh = h ? h.slice(0, 2) : ''; V.r_mi = h ? h.slice(3, 5) : ''; persist(); updRef(); };
-  di.addEventListener('input', saveD); ti.addEventListener('input', saveD); hb.addEventListener('click', () => { di.value = todayISO(); saveD(); });
+  const ti = time24('', () => saveD()); ti.id = 'f-r_hora'; ti.style.gridColumn = 'span 5'; ti.setAttribute('aria-label', 'Número de referencia · hora (HH MM)');
+  const loadD = () => { di.value = (V.r_aaaa && V.r_mm && V.r_dd) ? `${V.r_aaaa}-${V.r_mm}-${V.r_dd}` : ''; ti._set((V.r_hh && V.r_mi) ? `${V.r_hh}:${V.r_mi}` : ''); };
+  const saveD = () => { const f = di.value || '', h = ti._get() || ''; V.r_dd = f ? f.slice(8, 10) : ''; V.r_mm = f ? f.slice(5, 7) : ''; V.r_aaaa = f ? f.slice(0, 4) : ''; V.r_hh = h ? h.slice(0, 2) : ''; V.r_mi = h ? h.slice(3, 5) : ''; persist(); updRef(); syncF1(); };
+  di.addEventListener('input', saveD); hb.addEventListener('click', () => { di.value = todayISO(); saveD(); });
   loadD(); grid.append(di, ti);
   [['DD / MM / AAAA', 7], ['HH : MM', 5]].forEach(([t, n]) => { const nm = el('span', '', t); nm.style.gridColumn = 'span ' + n; names.append(nm); });
   const bt = el('button', 'linkbtn', 'Usar la fecha y hora de la puesta a disposición (1.1)'); bt.type = 'button'; bt.addEventListener('click', () => { refFromDate(); loadD(); });
